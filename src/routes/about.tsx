@@ -1,5 +1,4 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GlassCard } from "#/components/bento";
 import {
 	buttonClasses,
 	Container,
@@ -8,7 +7,7 @@ import {
 	Section,
 	Text,
 } from "#/components/primitives";
-import { ExperienceItem, SkillList } from "#/components/shared";
+import { ExperienceItem, GlassCard, SkillList } from "#/components/shared";
 import { SkillListTerminal } from "#/components/terminal";
 import { experience, profile, skills } from "#/content";
 import { seo } from "#/lib/seo";
@@ -19,7 +18,7 @@ export const Route = createFileRoute("/about")({
 		seo({
 			title: "About",
 			description:
-				"About Sultonali Jalolov — 5+ years of React across fintech and govtech (Davr Bank, Digital Transport Center, Anorbank), plus my frontend and backend skills.",
+				"About Sultonali Jalolov — 5+ years of full-stack work across banking, government and enterprise software (IQUAR Technologies Lab, Unicon-Soft, Davr Bank, Digital Transport Center, Anorbank).",
 			path: "/about",
 		}),
 	component: AboutPage,

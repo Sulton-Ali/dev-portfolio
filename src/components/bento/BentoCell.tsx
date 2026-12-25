@@ -1,4 +1,4 @@
-import { GlassCard } from "#/components/bento/GlassCard";
+import { GlassCard } from "#/components/shared/GlassCard";
 import { cn } from "#/lib/utils";
 
 export type BentoCellSize = "sm" | "md" | "lg" | "wide" | "tall";

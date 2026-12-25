@@ -1,5 +1,7 @@
+export { AvailabilityBadge } from "./AvailabilityBadge";
 export { Avatar } from "./Avatar";
 export { ExperienceItem } from "./ExperienceItem";
+export { GlassCard } from "./GlassCard";
 export { ProjectCard } from "./ProjectCard";
 export { SiteFooter } from "./SiteFooter";
 export { SiteHeader } from "./SiteHeader";

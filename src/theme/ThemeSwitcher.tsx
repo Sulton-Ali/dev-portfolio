@@ -3,8 +3,6 @@ import { Monitor, Moon, Sun } from "lucide-react";
 import type { Mode } from "#/theme/registry";
 import { useTheme } from "#/theme/ThemeProvider";
 
-// NOTE: temporary placement, moves to header in M3
-
 const MODE_ORDER: Mode[] = ["system", "light", "dark"];
 
 const MODE_META: Record<Mode, { Icon: typeof Monitor; label: string }> = {

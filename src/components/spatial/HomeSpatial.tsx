@@ -7,13 +7,7 @@ import {
 } from "#/components/shared";
 import { HeroFallback } from "#/components/spatial/HeroFallback";
 import { Reveal } from "#/components/spatial/Reveal";
-import { profile, projects, skills, socials } from "#/content";
-
-const stats = [
-	{ value: `${profile.yearsCommercial}+`, label: "yrs commercial" },
-	{ value: `${profile.yearsProgramming}+`, label: "yrs programming" },
-	{ value: `${projects.length}`, label: "projects" },
-];
+import { profile, projects, skills, socials, stats } from "#/content";
 
 const featuredProjects = projects.filter((project) => project.featured);
 

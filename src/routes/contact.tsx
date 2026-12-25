@@ -1,17 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download, Mail } from "lucide-react";
 import { useState } from "react";
-import { GlassCard } from "#/components/bento";
 import {
-	Badge,
 	Button,
 	buttonClasses,
 	Container,
 	Heading,
 	Text,
 } from "#/components/primitives";
-import { SocialLinks } from "#/components/shared";
-import type { Profile } from "#/content";
+import { AvailabilityBadge, GlassCard, SocialLinks } from "#/components/shared";
 import { profile, socials } from "#/content";
 import { seo } from "#/lib/seo";
 import { buildVCard } from "#/lib/vcard";
@@ -26,15 +23,6 @@ export const Route = createFileRoute("/contact")({
 		}),
 	component: ContactPage,
 });
-
-const AVAILABILITY_BADGE: Record<
-	Profile["availability"],
-	{ variant: "default" | "accent" | "outline"; label: string }
-> = {
-	available: { variant: "accent", label: "Available for work" },
-	open: { variant: "accent", label: "Open to opportunities" },
-	unavailable: { variant: "default", label: "Not available" },
-};
 
 function ContactPage() {
 	const [copied, setCopied] = useState(false);
@@ -56,8 +44,6 @@ function ContactPage() {
 		URL.revokeObjectURL(url);
 	}
 
-	const availabilityBadge = AVAILABILITY_BADGE[profile.availability];
-
 	return (
 		<Container className="py-8 sm:py-12">
 			<Heading level={1}>Contact</Heading>
@@ -66,14 +52,12 @@ function ContactPage() {
 			</Text>
 
 			<GlassCard className="mt-8 max-w-xl p-6 sm:p-8">
-				<div className="flex items-center justify-between gap-4">
+				<div className="flex flex-wrap items-center justify-between gap-4">
 					<div className="flex items-center gap-2">
 						<Mail size={20} aria-hidden="true" className="text-muted" />
 						<Text as="span">{profile.email}</Text>
 					</div>
-					<Badge variant={availabilityBadge.variant}>
-						{availabilityBadge.label}
-					</Badge>
+					<AvailabilityBadge availability={profile.availability} />
 				</div>
 
 				<div className="mt-6 flex flex-wrap items-center gap-3">

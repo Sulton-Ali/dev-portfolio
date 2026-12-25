@@ -2,13 +2,7 @@ import { buttonClasses, Container, Link } from "#/components/primitives";
 import { ProjectCard, SocialLinks, StatStrip } from "#/components/shared";
 import { CodeBlock } from "#/components/terminal/CodeBlock";
 import { Prompt } from "#/components/terminal/Prompt";
-import { profile, projects, socials } from "#/content";
-
-const stats = [
-	{ value: `${profile.yearsCommercial}+`, label: "yrs commercial" },
-	{ value: `${profile.yearsProgramming}+`, label: "yrs programming" },
-	{ value: `${projects.length}`, label: "projects" },
-];
+import { profile, projects, socials, stats } from "#/content";
 
 const featuredProjects = projects.filter((project) => project.featured);
 

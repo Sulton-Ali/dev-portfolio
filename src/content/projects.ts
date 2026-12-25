@@ -1,29 +1,26 @@
-// NOTE: derived from résumé (ADPMS / AGC CRM panels). These roles are on
-// internal/proprietary products, so there are no public repo/live links yet.
-// TODO (Sultonali): confirm titles, years, and add descriptions + any shareable
-// links; add more projects (open-source, personal) with GitHub/live URLs.
+// These are internal products, so there are no public links. The résumé does
+// not give years or exact results.
+// TODO (Sultonali): add year, measurable result and shareable links.
 import type { Project } from "#/content/types";
 
 export const projects: Project[] = [
 	{
 		slug: "adpms",
-		title: "ADPMS — CRM / Admin Panel",
+		title: "ADPMS — CRM Panel",
 		summary:
-			"Scalable CRM/admin panel for a fintech product. Performance-focused React architecture (code-splitting, lazy loading, Feature-Sliced Design) that contributed to significant productivity gains for internal teams.",
+			"Scalable CRM panel with a performance-focused React architecture (code-splitting, lazy loading, Feature-Sliced Design) that helped teams work more productively.",
 		role: "Frontend / Software Engineer",
-		year: 2024,
-		stack: ["React", "TypeScript", "Feature-Sliced Design", "Redux Toolkit"],
+		stack: ["React", "TypeScript", "Feature-Sliced Design"],
 		links: [],
 		featured: true,
 	},
 	{
 		slug: "agc",
-		title: "AGC — CRM / Admin Panel",
+		title: "AGC — CRM Panel",
 		summary:
-			"Admin/CRM panel built with a modular, scalable frontend architecture and modern React best practices, delivering a fast and maintainable internal tool.",
+			"Scalable CRM panel built with TypeScript best practices, code-splitting, lazy loading and Feature-Sliced Design.",
 		role: "Frontend / Software Engineer",
-		year: 2024,
-		stack: ["React", "TypeScript", "GraphQL", "SCSS"],
+		stack: ["React", "TypeScript", "Feature-Sliced Design"],
 		links: [],
 	},
 ];

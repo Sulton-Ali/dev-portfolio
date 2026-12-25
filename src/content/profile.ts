@@ -5,15 +5,15 @@ export const profile: Profile = {
 	shortName: "Sultonali",
 	role: "Software Engineer",
 	tagline:
-		"I build high-load web apps with React across fintech and govtech — focused on performance, clean architecture, and developer experience.",
+		"I build web applications end to end for banking, government and enterprise teams, with a focus on performance and clean architecture.",
 	bio: [
-		"Software Engineer with 5+ years building high-load products with React in the fintech and government-services domains.",
-		"I've shipped scalable CRM/admin panels that contributed to major productivity gains, applying TypeScript best practices, code-splitting, lazy loading, and Feature-Sliced Design.",
-		"Beyond the frontend I work with Node.js and Go, GraphQL/REST APIs, and DevOps tooling (Docker, Kafka), and I enjoy mentoring, architecture, and leading development.",
+		"Software engineer with 5+ years of commercial experience in banking, government and enterprise software.",
+		"I've shipped scalable CRM panels that helped teams work more productively, applying TypeScript best practices, code-splitting, lazy loading, and Feature-Sliced Design.",
+		"On the server I work with Node.js, NestJS, Java and Spring. I have also led development teams, planned architecture, reviewed code and mentored developers.",
 	],
 	location: "Tashkent, Uzbekistan",
 	timezone: "Asia/Tashkent",
-	avatarUrl: "/avatar.jpg",
+	// TODO (Sultonali): add public/avatar.jpg, then set avatarUrl: "/avatar.jpg".
 	email: "jssalijalol@gmail.com",
 	resumeUrl: "/resume.pdf",
 	availability: "open",
