@@ -133,7 +133,7 @@ TanStack Start's official partner and bypasses it via serverless functions.
 ## M8 — Hardening & nice-to-haves — **DEFERRED** (decision 2026-07-02)
 Deferred in favor of the Spatial theme (M9); revisit after M9 ships.
 - ☐ `/work/:slug` detail pages — **deferred from v1**; build here if revived.
-- ☐ CI/CD pipeline (GitHub Actions → VPS) and/or Dockerfile.
+- ☑ CI (GitHub Actions: lint, typecheck, test, build). Netlify handles deploys.
 - ☐ Privacy-friendly analytics.
 - ☐ Healthcheck route + uptime monitor.
 

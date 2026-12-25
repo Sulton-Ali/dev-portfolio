@@ -37,7 +37,7 @@ work great on mobile, and load fast.
 | Scope | **Multi-page, no blog** | Home, About, Work, Contact |
 | Contact | **Links only** | mailto, socials, résumé PDF, vCard, copy-email. No backend form |
 | Project detail pages | **Deferred** | `/work/:slug` postponed; Work cards link to repo/live |
-| Hosting | **Self-host VPS** | Node server output, reverse proxy |
+| Hosting | **Netlify** | Serverless functions; deploys from `main` |
 | Package manager | **pnpm** | (assumption — change if you prefer npm/yarn/bun) |
 | Linter/formatter | **Biome** | Confirmed |
 | Tooling | **MCP: Context7 + Playwright** | Project-scoped; see [Tooling & MCP](./09-tooling.md) |
@@ -57,7 +57,7 @@ work great on mobile, and load fast.
 - First load is fast; theme renders correctly on the server (no flash of wrong theme).
 - Switching Terminal ⇄ Bento changes the entire look with zero content duplication.
 - Fully responsive (320px → ultrawide).
-- Deployable to the VPS with a documented, repeatable process.
+- Every change passes CI, and merging to `main` deploys to Netlify.
 
 ## Content intake
 

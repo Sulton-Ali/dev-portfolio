@@ -76,7 +76,7 @@ Think Apple / Vercel / Linear landing aesthetic.
 
 ### Theme-specific components (`src/components/bento/`)
 - `BentoGrid`, `BentoCell` (with size props: `sm | md | lg | wide | tall`).
-- `GlassCard`, `GradientBackdrop`, `LocalTimeWidget`, `StatCard`.
+- `GradientBackdrop`, `LocalTimeWidget`, `StatCard`. (`GlassCard` is in `shared/`.)
 
 ---
 
