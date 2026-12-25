@@ -1,5 +1,5 @@
 import { createRouter as createTanStackRouter } from "@tanstack/react-router";
-import { NotFound } from "#/components/shared/NotFound";
+import { CosmosNotFound } from "#/components/cosmos";
 import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
@@ -8,7 +8,7 @@ export function getRouter() {
 		scrollRestoration: true,
 		defaultPreload: "intent",
 		defaultPreloadStaleTime: 0,
-		defaultNotFoundComponent: NotFound,
+		defaultNotFoundComponent: CosmosNotFound,
 	});
 
 	return router;

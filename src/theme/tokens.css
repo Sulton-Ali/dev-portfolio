@@ -1,17 +1,11 @@
-/* Bento theme tokens.
-   Dark is the base; light applies when the OS prefers light AND the user has
-   not chosen a mode, or when the user explicitly chose light. The light palette
-   is defined once as namespaced --l-* vars on the base selector and referenced
-   from both light selectors to avoid duplicating values. */
+/* Design tokens. Real space photos and video fill the page, so the site is
+   always dark on purpose. The last groups feed src/components/cosmos/cosmos.css. */
 
-[data-theme="bento"] {
-	/* Shared (mode-independent) tokens */
-	--font-display:
-		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--font-body:
-		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--font-mono:
-		ui-monospace, "JetBrains Mono", "Geist Mono", SFMono-Regular, monospace;
+:root {
+	color-scheme: dark;
+	--font-display: "Gloock", Georgia, serif;
+	--font-body: "Golos Text Variable", system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, monospace;
 	--r-sm: 0.375rem;
 	--r-md: 0.625rem;
 	--r-lg: 1rem;
@@ -21,314 +15,35 @@
 	--duration-normal: 250ms;
 	--duration-slow: 400ms;
 	--ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.25);
-	--shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.35);
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+	--shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
 
-	/* Light palette, defined once for reference by the light selectors */
-	--l-bg: #fafafa;
-	--l-surface: rgba(255, 255, 255, 0.72);
-	--l-surface-raised: #ffffff;
-	--l-border: rgba(0, 0, 0, 0.08);
-	--l-fg: #18181b;
-	--l-fg-muted: #52525b;
-	--l-fg-subtle: #71717a;
-	--l-accent: #4f46e5;
-	--l-accent-fg: #ffffff;
-	--l-accent-muted: rgba(79, 70, 229, 0.12);
-	--l-accent-text: #4f46e5;
-	--l-ring: #6366f1;
-	--l-success: #16a34a;
-	--l-warning: #d97706;
-	--l-danger: #dc2626;
+	--bg: #05070f;
+	--surface: rgba(6, 8, 18, 0.55);
+	--surface-raised: #1d2a4d;
+	--border: rgba(244, 239, 230, 0.22);
+	--fg: #f4efe6;
+	--fg-muted: #d5d3d6;
+	--fg-subtle: #a9a8b0;
+	--accent: #ffb45e;
+	--accent-fg: #1a0e04;
+	--accent-muted: rgba(255, 180, 94, 0.16);
+	--accent-text: #ffc98a;
+	--ring: #ffc98a;
+	--success: #6ee7a0;
+	--warning: #ffc35c;
+	--danger: #ff8a7a;
 
-	/* Dark values (base) */
-	--bg: #0a0a0f;
-	--surface: rgba(255, 255, 255, 0.04);
-	--surface-raised: rgba(255, 255, 255, 0.07);
-	--border: rgba(255, 255, 255, 0.1);
-	--fg: #f4f4f5;
-	--fg-muted: #a1a1aa;
-	--fg-subtle: #71717a;
-	--accent: #6366f1;
-	--accent-fg: #ffffff;
-	--accent-muted: rgba(99, 102, 241, 0.15);
-	--accent-text: #a5b4fc;
-	--ring: #818cf8;
-	--success: #22c55e;
-	--warning: #f59e0b;
-	--danger: #ef4444;
-}
-
-/* OS prefers light AND no explicit mode choice */
-@media (prefers-color-scheme: light) {
-	[data-theme="bento"]:not([data-mode]) {
-		--bg: var(--l-bg);
-		--surface: var(--l-surface);
-		--surface-raised: var(--l-surface-raised);
-		--border: var(--l-border);
-		--fg: var(--l-fg);
-		--fg-muted: var(--l-fg-muted);
-		--fg-subtle: var(--l-fg-subtle);
-		--accent: var(--l-accent);
-		--accent-fg: var(--l-accent-fg);
-		--accent-muted: var(--l-accent-muted);
-		--accent-text: var(--l-accent-text);
-		--ring: var(--l-ring);
-		--success: var(--l-success);
-		--warning: var(--l-warning);
-		--danger: var(--l-danger);
-	}
-}
-
-/* User explicitly chose light */
-[data-theme="bento"][data-mode="light"] {
-	--bg: var(--l-bg);
-	--surface: var(--l-surface);
-	--surface-raised: var(--l-surface-raised);
-	--border: var(--l-border);
-	--fg: var(--l-fg);
-	--fg-muted: var(--l-fg-muted);
-	--fg-subtle: var(--l-fg-subtle);
-	--accent: var(--l-accent);
-	--accent-fg: var(--l-accent-fg);
-	--accent-muted: var(--l-accent-muted);
-	--accent-text: var(--l-accent-text);
-	--ring: var(--l-ring);
-	--success: var(--l-success);
-	--warning: var(--l-warning);
-	--danger: var(--l-danger);
-}
-
-/* ────────────────────────────────────────────────────────────────────────
-   Terminal theme tokens. Developer-console aesthetic: monospace everywhere,
-   crisp thin borders, near-square corners, terminal-green accent. Same
-   dark-base + light-override strategy as Bento. */
-
-[data-theme="terminal"] {
-	/* Shared (mode-independent) tokens */
-	--font-display:
-		ui-monospace, "JetBrains Mono", "Geist Mono", "Cascadia Code",
-		SFMono-Regular, Menlo, Consolas, monospace;
-	--font-body:
-		ui-monospace, "JetBrains Mono", "Geist Mono", "Cascadia Code",
-		SFMono-Regular, Menlo, Consolas, monospace;
-	--font-mono:
-		ui-monospace, "JetBrains Mono", "Geist Mono", "Cascadia Code",
-		SFMono-Regular, Menlo, Consolas, monospace;
-	/* Near-square corners */
-	--r-sm: 0.125rem;
-	--r-md: 0.1875rem;
-	--r-lg: 0.25rem;
-	--r-xl: 0.375rem;
-	--blur-glass: 0px;
-	--duration-fast: 150ms;
-	--duration-normal: 250ms;
-	--duration-slow: 400ms;
-	--ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-	--shadow-sm: 0 1px 0 rgba(0, 0, 0, 0.25);
-	--shadow-md: 0 2px 8px rgba(0, 0, 0, 0.35);
-	--shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.45);
-
-	/* Light palette (paper console), referenced by the light selectors */
-	--l-bg: #f6f7f4;
-	--l-surface: #ffffff;
-	--l-surface-raised: #eef1ea;
-	--l-border: #d8ddd2;
-	--l-fg: #14201a;
-	--l-fg-muted: #55645a;
-	--l-fg-subtle: #7d8a78;
-	--l-accent: #1a7f37;
-	--l-accent-fg: #ffffff;
-	--l-accent-muted: rgba(26, 127, 55, 0.12);
-	/* Darker than --l-accent: as small text it must clear 4.5:1 on the
-	   accent-muted pill fill (#1a7f37 only reaches 4.05:1 there). */
-	--l-accent-text: #15702f;
-	--l-ring: #1a7f37;
-	--l-success: #1a7f37;
-	--l-warning: #b45309;
-	--l-danger: #b91c1c;
-
-	/* Dark values (base) */
-	--bg: #0b0e0c;
-	--surface: #11150f;
-	--surface-raised: #161b13;
-	--border: #1f2a1c;
-	--fg: #d7e0d4;
-	--fg-muted: #8b9784;
-	--fg-subtle: #5b6656;
-	--accent: #39d353;
-	--accent-fg: #06120a;
-	--accent-muted: rgba(57, 211, 83, 0.15);
-	--accent-text: #39d353;
-	--ring: #39d353;
-	--success: #39d353;
-	--warning: #d9a441;
-	--danger: #f0655a;
-}
-
-/* OS prefers light AND no explicit mode choice */
-@media (prefers-color-scheme: light) {
-	[data-theme="terminal"]:not([data-mode]) {
-		--bg: var(--l-bg);
-		--surface: var(--l-surface);
-		--surface-raised: var(--l-surface-raised);
-		--border: var(--l-border);
-		--fg: var(--l-fg);
-		--fg-muted: var(--l-fg-muted);
-		--fg-subtle: var(--l-fg-subtle);
-		--accent: var(--l-accent);
-		--accent-fg: var(--l-accent-fg);
-		--accent-muted: var(--l-accent-muted);
-		--accent-text: var(--l-accent-text);
-		--ring: var(--l-ring);
-		--success: var(--l-success);
-		--warning: var(--l-warning);
-		--danger: var(--l-danger);
-	}
-}
-
-/* User explicitly chose light */
-[data-theme="terminal"][data-mode="light"] {
-	--bg: var(--l-bg);
-	--surface: var(--l-surface);
-	--surface-raised: var(--l-surface-raised);
-	--border: var(--l-border);
-	--fg: var(--l-fg);
-	--fg-muted: var(--l-fg-muted);
-	--fg-subtle: var(--l-fg-subtle);
-	--accent: var(--l-accent);
-	--accent-fg: var(--l-accent-fg);
-	--accent-muted: var(--l-accent-muted);
-	--accent-text: var(--l-accent-text);
-	--ring: var(--l-ring);
-	--success: var(--l-success);
-	--warning: var(--l-warning);
-	--danger: var(--l-danger);
-}
-
-/* ────────────────────────────────────────────────────────────────────────
-   Spatial theme tokens. Animation-forward, depth-first aesthetic: dark mode
-   reads as deep space, light mode as a hazy daylight sky. Violet/indigo
-   accent, large radii, soft glow shadows. Same dark-base + light-override
-   strategy as Bento/Terminal. Two extra decorative tokens
-   (--backdrop-glow-1/2) feed the static CSS nebula backdrop.
-
-   Deviation from the doc palette (docs/03-themes.md Theme C): dark --accent
-   was darkened from #8b5cf6 to #7c3aed (violet-600) — the proposed #8b5cf6
-   only reached a 4.23:1 contrast against white --accent-fg, short of the
-   4.5:1 AA gate for small text/icons on solid accent buttons. --accent-muted
-   was retinted to the same violet-600 RGB for hue consistency. The doc table
-   was updated to match. */
-
-[data-theme="spatial"] {
-	/* Shared (mode-independent) tokens */
-	--font-display:
-		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--font-body:
-		ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-	--font-mono:
-		ui-monospace, "JetBrains Mono", "Geist Mono", SFMono-Regular, monospace;
-	/* Bento-like radii, slightly larger for a softer, "floating" feel */
-	--r-sm: 0.5rem;
-	--r-md: 0.75rem;
-	--r-lg: 1.25rem;
-	--r-xl: 1.75rem;
-	--blur-glass: 16px;
-	--duration-fast: 150ms;
-	--duration-normal: 250ms;
-	--duration-slow: 400ms;
-	--ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-	/* Soft violet-glow elevation instead of plain black shadows */
-	--shadow-sm: 0 1px 2px rgba(5, 5, 20, 0.4);
-	--shadow-md:
-		0 8px 30px rgba(139, 92, 246, 0.15), 0 4px 16px rgba(5, 5, 20, 0.35);
-	--shadow-lg:
-		0 24px 70px rgba(139, 92, 246, 0.2), 0 12px 40px rgba(5, 5, 20, 0.4);
-
-	/* Light palette ("daylight sky"), referenced by the light selectors */
-	--l-bg: #f5f5fb;
-	--l-surface: rgba(255, 255, 255, 0.75);
-	--l-surface-raised: #ffffff;
-	--l-border: rgba(76, 29, 149, 0.14);
-	--l-fg: #171728;
-	--l-fg-muted: #4f4f66;
-	--l-fg-subtle: #65657c;
-	--l-accent: #6d28d9;
-	--l-accent-fg: #ffffff;
-	--l-accent-muted: rgba(109, 40, 217, 0.12);
-	--l-accent-text: #6d28d9;
-	--l-ring: #7c3aed;
-	--l-success: #16a34a;
-	--l-warning: #d97706;
-	--l-danger: #dc2626;
-	--l-backdrop-glow-1: rgba(139, 92, 246, 0.18);
-	--l-backdrop-glow-2: rgba(99, 102, 241, 0.14);
-	--l-backdrop-glow-3: rgba(168, 85, 247, 0.1);
-
-	/* Dark values (base), "deep space" */
-	--bg: #050514;
-	--surface: rgba(139, 92, 246, 0.06);
-	--surface-raised: rgba(139, 92, 246, 0.1);
-	--border: rgba(167, 139, 250, 0.16);
-	--fg: #ececf6;
-	--fg-muted: #a3a3be;
-	--fg-subtle: #71718e;
-	--accent: #7c3aed;
-	--accent-fg: #ffffff;
-	--accent-muted: rgba(124, 58, 237, 0.16);
-	--accent-text: #c4b5fd;
-	--ring: #a78bfa;
-	--success: #22c55e;
-	--warning: #f59e0b;
-	--danger: #ef4444;
-	--backdrop-glow-1: rgba(139, 92, 246, 0.35);
-	--backdrop-glow-2: rgba(99, 102, 241, 0.25);
-	--backdrop-glow-3: rgba(168, 85, 247, 0.18);
-}
-
-/* OS prefers light AND no explicit mode choice */
-@media (prefers-color-scheme: light) {
-	[data-theme="spatial"]:not([data-mode]) {
-		--bg: var(--l-bg);
-		--surface: var(--l-surface);
-		--surface-raised: var(--l-surface-raised);
-		--border: var(--l-border);
-		--fg: var(--l-fg);
-		--fg-muted: var(--l-fg-muted);
-		--fg-subtle: var(--l-fg-subtle);
-		--accent: var(--l-accent);
-		--accent-fg: var(--l-accent-fg);
-		--accent-muted: var(--l-accent-muted);
-		--accent-text: var(--l-accent-text);
-		--ring: var(--l-ring);
-		--success: var(--l-success);
-		--warning: var(--l-warning);
-		--danger: var(--l-danger);
-		--backdrop-glow-1: var(--l-backdrop-glow-1);
-		--backdrop-glow-2: var(--l-backdrop-glow-2);
-		--backdrop-glow-3: var(--l-backdrop-glow-3);
-	}
-}
-
-/* User explicitly chose light */
-[data-theme="spatial"][data-mode="light"] {
-	--bg: var(--l-bg);
-	--surface: var(--l-surface);
-	--surface-raised: var(--l-surface-raised);
-	--border: var(--l-border);
-	--fg: var(--l-fg);
-	--fg-muted: var(--l-fg-muted);
-	--fg-subtle: var(--l-fg-subtle);
-	--accent: var(--l-accent);
-	--accent-fg: var(--l-accent-fg);
-	--accent-muted: var(--l-accent-muted);
-	--accent-text: var(--l-accent-text);
-	--ring: var(--l-ring);
-	--success: var(--l-success);
-	--warning: var(--l-warning);
-	--danger: var(--l-danger);
-	--backdrop-glow-1: var(--l-backdrop-glow-1);
-	--backdrop-glow-2: var(--l-backdrop-glow-2);
-	--backdrop-glow-3: var(--l-backdrop-glow-3);
+	/* Darkening over the photos, so text stays readable */
+	--shade: rgba(5, 7, 15, 0.74);
+	--shade-soft: rgba(5, 7, 15, 0.5);
+	--shade-strong: rgba(2, 4, 12, 0.95);
+	/* Light that runs along the edge of the 3D letters */
+	--light-glow: #ff9e3d;
+	--light-core: #ffffff;
+	/* Glow of the galaxy core, from the middle outwards */
+	--core-1: rgba(255, 252, 244, 0.95);
+	--core-2: rgba(190, 222, 255, 0.5);
+	--core-3: rgba(110, 170, 240, 0.2);
 }

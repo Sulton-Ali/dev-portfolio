@@ -10,8 +10,8 @@ with the code.
 |---|-----|----------------|
 | 00 | [Overview](./00-overview.md) | Goals, audience, locked decisions, scope |
 | 01 | [Architecture](./01-architecture.md) | Stack, project structure, layering, data flow |
-| 02 | [Design System](./02-design-system.md) | Tokens, theming mechanism, typography, spacing |
-| 03 | [Themes](./03-themes.md) | Terminal & Bento specs (+ Spatial, future) |
+| 02 | [Design System](./02-design-system.md) | Tokens, typography, spacing |
+| 03 | [Visual design](./03-themes.md) | The Cosmos design and its rules |
 | 04 | [Content Model](./04-content-model.md) | Typed data shapes, single source of content |
 | 05 | [Pages](./05-pages.md) | Page-by-page spec & routes |
 | 06 | [Deployment](./06-deployment.md) | Netlify, CI, environment, rollback |
@@ -22,8 +22,8 @@ with the code.
 ## Project at a glance
 
 - **What:** A "business card" portfolio for a full-stack software engineer.
-- **Key idea:** One theme-agnostic content model rendered through **switchable
-  visual themes**. Terminal and Bento ship first; Spatial (3D) is a future theme.
+- **Key idea:** Every page is a window on real space, and all text comes from one
+  typed content folder.
 - **Stack:** TanStack Start (SSR) · TypeScript · Tailwind CSS v4.
 - **Hosting:** Netlify.
 - **Built by AI coding agents** — see [Conventions](./08-conventions.md) for the
@@ -31,5 +31,4 @@ with the code.
 
 ## Status
 
-> Phase: **Documentation**. No code scaffolded yet. See the
-> [Roadmap](./07-roadmap.md) for what comes next.
+> Live on sjalolov.dev. See the [Roadmap](./07-roadmap.md) for open points.

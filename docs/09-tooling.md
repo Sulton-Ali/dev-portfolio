@@ -26,7 +26,7 @@ declared in **`.mcp.json`** at the repo root, so they are scoped to this project
 
 ### Playwright — browser emulation / verification
 - **Why:** Lets the agent open the running dev server, navigate, take screenshots,
-  check responsive widths, and verify theme/mode switching visually — fulfilling
+  check responsive widths, and verify pages visually — fulfilling
   the "verify in the browser before done" quality gate in
   [Conventions](./08-conventions.md).
 - **Use during:** every page build (M4, M7), responsive/a11y passes, M5 polish.

@@ -1,0 +1,293 @@
+/* Cosmos theme: moving sky, 3D letters and the galaxy. Colours come from the
+   tokens in src/theme/tokens.css. */
+
+.cosmos {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	min-height: max(100svh, 700px);
+	overflow: hidden;
+	font-size: 18px;
+	line-height: 1.5;
+}
+
+.cosmos-text-shadow {
+	text-shadow: 0 1px 10px var(--shade-strong);
+}
+
+.cosmos .bg-accent {
+	text-shadow: none;
+}
+
+.cosmos-focus:focus-visible {
+	outline: 3px solid var(--ring);
+	outline-offset: 4px;
+}
+
+.cosmos-nav-link {
+	display: inline-block;
+	line-height: 44px;
+	text-decoration: none 2px var(--accent);
+	text-underline-offset: 9px;
+}
+.cosmos-nav-link[aria-current="page"] {
+	text-decoration-line: underline;
+}
+
+.cosmos-link {
+	color: inherit;
+	text-decoration: underline 1px;
+	text-underline-offset: 4px;
+}
+
+.cosmos-title-link {
+	text-decoration: underline 1px var(--accent);
+	text-underline-offset: 7px;
+}
+
+.cosmos-button {
+	display: inline-block;
+	border-radius: 999px;
+	background: var(--accent);
+	padding: 13px 28px;
+	color: var(--accent-fg);
+	font-weight: 600;
+	text-shadow: none;
+}
+
+/* ── Sky ─────────────────────────────────────────────────────────────── */
+
+.cosmos-stage,
+.cosmos-scene,
+.cosmos-video,
+.cosmos-shade {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.cosmos-stage {
+	overflow: hidden;
+	pointer-events: none;
+}
+.cosmos-scene {
+	background: var(--bg);
+}
+.cosmos-video {
+	object-fit: cover;
+}
+.cosmos-shade {
+	background:
+		linear-gradient(
+			to right,
+			var(--shade),
+			var(--shade-soft) 30%,
+			transparent 58%
+		),
+		linear-gradient(to top, var(--shade), transparent 20%);
+}
+.cosmos[data-motion="on"] .cosmos-scene {
+	transform-origin: 67% 50%;
+	animation: cosmos-arrive 1.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+/* ── Galaxy: three layers of one real photo, tilted and turning ──────── */
+
+.cosmos-galaxy {
+	position: absolute;
+	left: 68%;
+	top: 50%;
+	width: max(60vw, 98vh);
+	aspect-ratio: 1;
+	translate: -50% -50%;
+	perspective: 1500px;
+}
+.cosmos-galaxy > *,
+.cosmos-galaxy-spin,
+.cosmos-galaxy-spin img {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+}
+.cosmos-galaxy-shade {
+	background: radial-gradient(closest-side, var(--shade), transparent);
+	transform: rotateZ(-24deg) scaleY(0.62);
+}
+.cosmos-galaxy-tilt {
+	transform-style: preserve-3d;
+	transform: rotateZ(-24deg) rotateX(57deg);
+}
+.cosmos-galaxy-spin {
+	transform-style: preserve-3d;
+	animation: cosmos-spin 170s linear infinite;
+}
+.cosmos-galaxy-dust {
+	transform: translateZ(-16px);
+}
+.cosmos-galaxy-arms {
+	transform: translateZ(9px);
+}
+.cosmos-galaxy > .cosmos-galaxy-core {
+	inset: 38% 34%;
+	width: 32%;
+	height: 24%;
+	background: radial-gradient(
+		closest-side,
+		var(--core-1),
+		var(--core-2) 14%,
+		var(--core-3) 42%,
+		transparent
+	);
+	mix-blend-mode: screen;
+	transform: rotateZ(-24deg);
+}
+
+/* ── 3D title ────────────────────────────────────────────────────────── */
+
+.cosmos-title {
+	position: relative;
+	margin: 0;
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 1;
+}
+.cosmos-title-home {
+	font-size: min(6.4vw, 14vh);
+}
+.cosmos-title-page {
+	font-size: min(4.6vw, 11vh);
+}
+.cosmos-letter,
+.cosmos-letter img,
+.cosmos-letter svg {
+	position: absolute;
+	inset: 0;
+	display: block;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+}
+.cosmos-letter {
+	filter: brightness(1.09) drop-shadow(0 0.05em 0.05em var(--shade));
+}
+.cosmos-letter svg {
+	overflow: visible;
+	fill: none;
+	stroke-linecap: round;
+}
+.cosmos-light {
+	stroke-dasharray: 10 90;
+	opacity: 0;
+}
+.cosmos-light-glow {
+	stroke: var(--light-glow);
+	stroke-width: 62;
+	stroke-opacity: 0.5;
+}
+.cosmos-light-core {
+	stroke: var(--light-core);
+	stroke-width: 24;
+}
+.cosmos[data-motion="on"] .cosmos-letter {
+	animation: cosmos-rise 1.25s cubic-bezier(0.16, 1, 0.3, 1) var(--rise-delay)
+		backwards;
+}
+.cosmos[data-motion="on"] .cosmos-light {
+	opacity: 1;
+	animation: cosmos-run 6s linear var(--light-delay) infinite;
+}
+
+/* ── Text entrances ──────────────────────────────────────────────────── */
+
+.cosmos[data-motion="on"] .cosmos-in {
+	animation: cosmos-in 1s cubic-bezier(0.16, 1, 0.3, 1) 0.5s backwards;
+}
+.cosmos[data-motion="on"] .cosmos-slide > * {
+	animation: cosmos-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--slide-delay, 0s)
+		backwards;
+}
+.cosmos-slide > :nth-child(2) {
+	--slide-delay: 0.08s;
+}
+.cosmos-slide > :nth-child(n + 3) {
+	--slide-delay: 0.16s;
+}
+.cosmos[data-motion="off"] .cosmos-galaxy-spin {
+	animation: none;
+}
+
+@keyframes cosmos-arrive {
+	from {
+		opacity: 0;
+		transform: scale(1.2);
+	}
+}
+@keyframes cosmos-spin {
+	to {
+		transform: rotateZ(360deg);
+	}
+}
+@keyframes cosmos-rise {
+	from {
+		opacity: 0;
+		transform: perspective(900px) translateY(70%) rotateX(-85deg) rotateZ(5deg);
+	}
+	60% {
+		opacity: 1;
+	}
+}
+@keyframes cosmos-run {
+	from {
+		stroke-dashoffset: 100;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@keyframes cosmos-in {
+	from {
+		opacity: 0;
+		transform: translateY(24px);
+	}
+}
+
+/* ── Phones: the object on top, the text below it ────────────────────── */
+
+@media (max-width: 767px) {
+	.cosmos {
+		font-size: 17px;
+	}
+	.cosmos-main {
+		padding-top: 34svh;
+	}
+	.cosmos-scene {
+		height: 66svh;
+	}
+	.cosmos[data-motion="on"] .cosmos-scene {
+		transform-origin: 50% 50%;
+	}
+	.cosmos-video {
+		object-position: var(--focus, 80%) 50%;
+	}
+	.cosmos-galaxy {
+		left: 50%;
+		width: 128vw;
+	}
+	.cosmos-shade {
+		background: linear-gradient(
+			to bottom,
+			var(--shade-soft),
+			transparent 16svh,
+			transparent 34svh,
+			var(--shade-strong) 56svh,
+			var(--bg) 65svh
+		);
+	}
+	.cosmos-title-home {
+		font-size: min(12.4vw, 9vh);
+	}
+	.cosmos-title-page {
+		font-size: min(11vw, 8vh);
+	}
+}

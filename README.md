@@ -2,8 +2,8 @@
 
 The portfolio website of Sultonali Jalolov, live at [sjalolov.dev](https://sjalolov.dev).
 
-One set of content, shown through three visual themes: **Bento**, **Terminal** and
-**Spatial** (3D). Every theme supports light and dark mode.
+Every page is a window on real space: photos from the James Webb telescope, moving
+planets, galaxies and a black hole, and 3D letters for titles.
 
 Built with TanStack Start, React 19, TypeScript, Tailwind CSS v4 and Three.js, and
 hosted on Netlify.
@@ -31,9 +31,9 @@ CI runs the same checks on every pull request.
 ## Change the content
 
 All text lives in `src/content/`: `profile.ts`, `experience.ts`, `projects.ts`,
-`skills.ts` and `socials.ts`. The résumé is `public/resume.pdf`.
+`skills.ts` and `socials.ts`. The résumé PDFs are in `public/cv/`.
 
 ## Learn more
 
-- [docs/](./docs/README.md): architecture, design system, themes and deployment
+- [docs/](./docs/README.md): architecture, design system and deployment
 - [AGENTS.md](./AGENTS.md): conventions for people and AI agents
