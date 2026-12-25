@@ -18,7 +18,6 @@ import {
 } from "#/components/cosmos/scenes";
 import { useDrift } from "#/components/cosmos/useDrift";
 import { ExternalLink, Link } from "#/components/primitives";
-import { profile } from "#/content";
 
 const LICENCE_URL = "https://creativecommons.org/licenses/by/4.0/";
 
@@ -65,19 +64,24 @@ function CosmosHeader() {
 	);
 }
 
-function Credit({ label, photo }: { label: string; photo: PhotoCredit }) {
+// The licence needs the full credit to stay visible, so it is small, not hidden.
+function PhotoCredits({ photos }: { photos: PhotoCredit[] }) {
 	return (
-		<>
-			{label}:{" "}
-			<ExternalLink href={photo.url} className="cosmos-link">
-				{photo.title}
-			</ExternalLink>
-			. Credit: {photo.credit} (
+		<p className="text-[10px] leading-snug md:text-[11px]">
+			{photos.length > 1 ? "Photos" : "Photo"}:{" "}
+			{photos.map((photo) => (
+				<span key={photo.url}>
+					<ExternalLink href={photo.url} className="cosmos-link">
+						{photo.title}
+					</ExternalLink>{" "}
+					({photo.credit}),{" "}
+				</span>
+			))}
 			<ExternalLink href={LICENCE_URL} className="cosmos-link">
 				CC BY 4.0
 			</ExternalLink>
-			), modified by {profile.name}.{" "}
-		</>
+			, modified
+		</p>
 	);
 }
 
@@ -85,15 +89,12 @@ function CosmosFooter({ scene }: { scene: SceneName }) {
 	const { photo, galaxy } = getScene(scene);
 	const { moving, toggle } = useMotion();
 	return (
-		<footer className="cosmos-text-shadow relative flex min-h-24 flex-wrap items-end justify-between gap-x-8 gap-y-2 px-5 pt-4 pb-5 text-muted text-sm md:px-[4.4vw]">
-			<p className="max-w-[75ch]">
-				<Credit label="Background photo" photo={photo} />
-				{galaxy && <Credit label="Galaxy" photo={galaxy.photo} />}
-			</p>
+		<footer className="cosmos-text-shadow relative flex min-h-15 items-center justify-between gap-x-5 px-5 pt-1 pb-2 text-muted md:px-[4.4vw]">
+			<PhotoCredits photos={galaxy ? [photo, galaxy.photo] : [photo]} />
 			<button
 				type="button"
 				onClick={toggle}
-				className="cosmos-focus cosmos-link min-h-11 cursor-pointer"
+				className="cosmos-focus cosmos-link min-h-11 shrink-0 cursor-pointer text-xs"
 			>
 				{moving ? "Pause motion" : "Play motion"}
 			</button>
