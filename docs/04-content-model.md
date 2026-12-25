@@ -17,7 +17,7 @@ export interface Profile {
   bio: string[];                // paragraphs for About
   location: string;            // "City, Country"
   timezone: string;            // IANA, e.g. "Asia/Tashkent" (for local-time widget)
-  avatarUrl: string;           // /avatar.jpg in public/
+  avatarUrl?: string;          // omit until the file is in public/; shows initials
   email: string;               // jssalijalol@gmail.com
   resumeUrl: string;           // /resume.pdf
   availability: "available" | "open" | "unavailable";
@@ -53,7 +53,7 @@ export interface Project {
   summary: string;             // short, for cards
   description?: string[];      // longer, for /work/[slug]
   role?: string;               // your role on it
-  year: number;
+  year?: number;               // omit when unknown
   stack: string[];
   links: { label: string; url: string; kind: "repo" | "live" | "other" }[];
   images?: { src: string; alt: string }[];

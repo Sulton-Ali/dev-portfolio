@@ -11,7 +11,7 @@ export const Route = createFileRoute("/work")({
 		seo({
 			title: "Work",
 			description:
-				"Selected projects by Sultonali Jalolov — scalable React CRM/admin panels built for fintech and government products.",
+				"Selected projects by Sultonali Jalolov — scalable CRM panels built with React and TypeScript.",
 			path: "/work",
 		}),
 	component: WorkPage,

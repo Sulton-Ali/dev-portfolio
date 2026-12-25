@@ -15,6 +15,10 @@ const PARTICLE_RADIUS_Z = 4;
 const CONSTELLATION_THRESHOLD = 1.1;
 const CONSTELLATION_MAX_SEGMENTS = 1200;
 
+// Canvas width, in world units at the camera target, below which the hero copy
+// spans the full width (roughly tablet portrait and smaller).
+const NARROW_VIEWPORT = 9;
+
 type SceneColors = {
 	accent: THREE.Color;
 	accentText: THREE.Color;
@@ -192,6 +196,13 @@ function WireframeIcosahedron({
 }) {
 	const meshRef = useRef<THREE.Mesh>(null);
 	const innerRef = useRef<THREE.Mesh>(null);
+	// Keep the shape clear of the hero copy, which fills the left side: anchor it
+	// to the right on wide canvases, and shrink it into the top corner on phones.
+	const viewportWidth = useThree((state) => state.viewport.width);
+	const isNarrow = viewportWidth < NARROW_VIEWPORT;
+	const position: [number, number, number] = isNarrow
+		? [viewportWidth * 0.44, 2.6, -1.5]
+		: [viewportWidth * 0.38, 0.4, -1.5];
 
 	useFrame((state, delta) => {
 		if (meshRef.current) {
@@ -207,19 +218,21 @@ function WireframeIcosahedron({
 	});
 
 	return (
-		<mesh ref={meshRef} position={[2.4, 0.4, -1.5]}>
-			<icosahedronGeometry args={[1.6, 1]} />
-			<meshBasicMaterial color={color} wireframe transparent opacity={0.5} />
-			<mesh ref={innerRef} scale={0.55}>
+		<group position={position} scale={isNarrow ? 0.42 : 1}>
+			<mesh ref={meshRef}>
 				<icosahedronGeometry args={[1.6, 1]} />
-				<meshBasicMaterial
-					color={innerColor}
-					wireframe
-					transparent
-					opacity={0.25}
-				/>
+				<meshBasicMaterial color={color} wireframe transparent opacity={0.5} />
+				<mesh ref={innerRef} scale={0.55}>
+					<icosahedronGeometry args={[1.6, 1]} />
+					<meshBasicMaterial
+						color={innerColor}
+						wireframe
+						transparent
+						opacity={0.25}
+					/>
+				</mesh>
 			</mesh>
-		</mesh>
+		</group>
 	);
 }
 

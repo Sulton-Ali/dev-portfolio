@@ -27,7 +27,7 @@ export function ProjectCard({ project, headingLevel = 2 }: ProjectCardProps) {
 				<Heading level={headingLevel} size={4}>
 					{project.title}
 				</Heading>
-				<Badge>{String(project.year)}</Badge>
+				{project.year && <Badge>{project.year}</Badge>}
 			</div>
 			<Text variant="muted" className="flex-1">
 				{project.summary}

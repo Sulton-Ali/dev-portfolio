@@ -6,7 +6,8 @@ export interface Profile {
 	bio: string[];
 	location: string;
 	timezone: string;
-	avatarUrl: string;
+	/** Omit until the image exists in `public/`; the avatar then shows initials. */
+	avatarUrl?: string;
 	email: string;
 	resumeUrl: string;
 	availability: "available" | "open" | "unavailable";
@@ -43,11 +44,16 @@ export interface Project {
 	summary: string;
 	description?: string[];
 	role?: string;
-	year: number;
+	year?: number;
 	stack: string[];
 	links: { label: string; url: string; kind: "repo" | "live" | "other" }[];
 	images?: { src: string; alt: string }[];
 	featured?: boolean;
+}
+
+export interface Stat {
+	value: string;
+	label: string;
 }
 
 export interface Social {

@@ -24,8 +24,11 @@ export const skills: SkillGroup[] = [
 		category: "Backend",
 		items: [
 			{ name: "Node.js", level: "strong" },
-			{ name: "Go", level: "strong" },
-			{ name: "GraphQL", level: "strong" },
+			{ name: "NestJS", level: "strong" },
+			{ name: "Java", level: "strong" },
+			{ name: "Spring" },
+			{ name: "Go" },
+			{ name: "GraphQL" },
 			{ name: "REST API", level: "core" },
 			{ name: "WebSocket" },
 			{ name: "JSON-RPC" },
@@ -34,7 +37,7 @@ export const skills: SkillGroup[] = [
 	{
 		category: "DevOps & Tools",
 		items: [
-			{ name: "Docker", level: "strong" },
+			{ name: "Docker" },
 			{ name: "Kafka" },
 			{ name: "Git" },
 			{ name: "CI/CD" },

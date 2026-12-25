@@ -13,7 +13,7 @@ export const SITE = {
 	name: "Sultonali Jalolov",
 	title: "Sultonali Jalolov — Software Engineer",
 	description:
-		"Software Engineer with 5+ years building high-load React apps across fintech and govtech — React, TypeScript, Node.js, and Go.",
+		"Software Engineer with 5+ years building web applications for banking, government and enterprise teams — React, TypeScript, Node.js and Java.",
 	ogImage: "/og.png",
 	locale: "en_US",
 } as const;

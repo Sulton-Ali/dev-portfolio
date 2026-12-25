@@ -18,17 +18,21 @@ export function ProjectCardTerminal({ project }: ProjectCardTerminalProps) {
 			<div className="flex flex-col">
 				<div>
 					<span className="text-warning">commit</span>{" "}
-					<span className="text-accent">{project.slug}</span>{" "}
-					<span className="text-subtle">({project.year})</span>
+					<span className="text-accent">{project.slug}</span>
+					{project.year && (
+						<span className="text-subtle"> ({project.year})</span>
+					)}
 				</div>
 				<div>
 					<span className="text-muted">Author:</span>{" "}
 					<span className="text-foreground">{profile.name}</span>
 				</div>
-				<div>
-					<span className="text-muted">Date:</span>{" "}
-					<span className="text-foreground">{project.year}</span>
-				</div>
+				{project.year && (
+					<div>
+						<span className="text-muted">Date:</span>{" "}
+						<span className="text-foreground">{project.year}</span>
+					</div>
+				)}
 			</div>
 			<p className="font-semibold text-foreground">{project.title}</p>
 			<p className="text-muted">{project.summary}</p>

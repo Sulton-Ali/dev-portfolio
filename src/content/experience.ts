@@ -1,21 +1,50 @@
 import type { Experience } from "#/content/types";
 
+// Source: the owner's current résumé (December 2026). It names technologies
+// per role only for Unicon-Soft, so other roles leave `stack` empty.
 export const experience: Experience[] = [
+	{
+		company: "IQUAR Technologies Lab",
+		role: "Full-Stack Developer",
+		start: "2026-10",
+		end: "present",
+		summary:
+			"Work across the server and client sides of the company's applications.",
+		highlights: [
+			"Build and maintain the server side.",
+			"Develop and support the web client.",
+			"Improve performance, refactor existing code and fix defects.",
+		],
+		stack: [],
+	},
+	{
+		company: "Unicon-Soft",
+		role: "Senior Full-Stack Engineer",
+		start: "2026-04",
+		end: "2026-10",
+		summary: "Built features across the client and server.",
+		highlights: [
+			"Implemented functionality to spec, following the agreed architecture.",
+			"Refactored existing code to make it easier to maintain.",
+		],
+		stack: ["Angular", "NestJS"],
+	},
 	{
 		company: "Davr Bank",
 		companyUrl: "https://davrbank.uz",
-		role: "Senior Frontend Developer",
+		role: "Senior Frontend Developer and Technical Lead",
 		start: "2025-06",
-		end: "present",
+		end: "2026-04",
 		location: "Tashkent, Uzbekistan",
 		summary:
-			"Develop and maintain the client side of the bank's web applications, from feature delivery to frontend architecture.",
+			"Led the development team and the frontend architecture of the bank's web applications.",
 		highlights: [
-			"Design the conceptual architecture of the frontend system and implement features to spec.",
-			"Refactor and optimize the codebase for performance and maintainability.",
-			"Fix defects and keep the client application stable in production.",
+			"Designed the architecture of the web applications.",
+			"Managed the development team and reviewed other developers' code.",
+			"Turned business tasks into clear technical requirements.",
+			"Built features, improved performance and fixed defects.",
 		],
-		stack: ["React", "TypeScript", "Redux Toolkit", "GraphQL", "SCSS"],
+		stack: [],
 	},
 	{
 		company: "Digital Transport Center",
@@ -25,13 +54,14 @@ export const experience: Experience[] = [
 		end: "2025-06",
 		location: "Tashkent, Uzbekistan",
 		summary:
-			"Built and evolved software for government digital-transport services, working across the client and server sides.",
+			"Built and evolved software for government digital-transport services.",
 		highlights: [
+			"Managed the development team.",
 			"Developed and maintained the client side of web applications.",
 			"Tested databases and the server side of web applications.",
-			"Refactored code and resolved defects to keep systems reliable.",
+			"Turned requirements into technical tasks for developers.",
 		],
-		stack: ["React", "TypeScript", "Node.js", "REST API", "Docker"],
+		stack: [],
 	},
 	{
 		company: "Anorbank",
@@ -41,10 +71,7 @@ export const experience: Experience[] = [
 		end: "2023-12",
 		location: "Tashkent, Uzbekistan",
 		summary: "Developed and maintained frontend projects for a digital bank.",
-		highlights: [
-			"Built and shipped frontend features for banking products.",
-			"Maintained and improved existing frontend applications.",
-		],
-		stack: ["React", "JavaScript", "Redux", "SCSS"],
+		highlights: [],
+		stack: [],
 	},
 ];

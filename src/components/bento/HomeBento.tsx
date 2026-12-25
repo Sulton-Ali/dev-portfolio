@@ -3,7 +3,6 @@ import { BentoGrid } from "#/components/bento/BentoGrid";
 import { LocalTimeWidget } from "#/components/bento/LocalTimeWidget";
 import { StatCard } from "#/components/bento/StatCard";
 import {
-	Badge,
 	buttonClasses,
 	Container,
 	Heading,
@@ -11,25 +10,15 @@ import {
 	Text,
 } from "#/components/primitives";
 import {
+	AvailabilityBadge,
 	Avatar,
 	ProjectCard,
 	SkillList,
 	SocialLinks,
 } from "#/components/shared";
-import type { Profile } from "#/content";
-import { profile, projects, skills, socials } from "#/content";
-
-const AVAILABILITY_BADGE: Record<
-	Profile["availability"],
-	{ label: string; variant: "default" | "accent" }
-> = {
-	available: { label: "Available for work", variant: "accent" },
-	open: { label: "Open to opportunities", variant: "accent" },
-	unavailable: { label: "Not available", variant: "default" },
-};
+import { profile, projects, skills, socials, stats } from "#/content";
 
 export function HomeBento() {
-	const availability = AVAILABILITY_BADGE[profile.availability];
 	const featuredProjects = projects.filter((project) => project.featured);
 
 	return (
@@ -45,19 +34,13 @@ export function HomeBento() {
 						<Heading level={1}>{profile.name}</Heading>
 						<Text variant="muted">{profile.role}</Text>
 					</div>
-					<Badge variant={availability.variant}>{availability.label}</Badge>
+					<AvailabilityBadge availability={profile.availability} />
 				</BentoCell>
 
 				<BentoCell size="md" className="flex items-center justify-around gap-4">
-					<StatCard
-						value={`${profile.yearsCommercial}+`}
-						label="yrs commercial"
-					/>
-					<StatCard
-						value={`${profile.yearsProgramming}+`}
-						label="yrs programming"
-					/>
-					<StatCard value={`${projects.length}`} label="projects" />
+					{stats.map((stat) => (
+						<StatCard key={stat.label} {...stat} />
+					))}
 				</BentoCell>
 
 				<BentoCell size="md" className="flex flex-col gap-3">

@@ -16,7 +16,7 @@ second, Spatial later).
 - **TypeScript** strict (`verbatimModuleSyntax: true`)
 - **Tailwind CSS v4** (`@tailwindcss/vite`; entry `src/styles.css`)
 - **Biome** (lint + format)
-- **Nitro** deploy adapter → Node server output (`.output/server/index.mjs`)
+- **Netlify** deploy adapter (`@netlify/vite-plugin-tanstack-start`)
 - **pnpm** package manager · **lucide-react** icons
 
 ## Operating model (IMPORTANT)
@@ -47,18 +47,18 @@ This project uses a **lead/team split**:
 
 ```bash
 pnpm dev                 # dev server on http://localhost:3000
-pnpm build               # production build (Nitro)
+pnpm build               # production build (Netlify)
 pnpm preview             # preview the build
 pnpm generate-routes     # regenerate src/routeTree.gen.ts (tsr generate)
 pnpm check               # Biome lint + format check
 pnpm exec biome check --write   # apply Biome fixes
-pnpm exec tsc --noEmit   # typecheck (no dedicated script)
+pnpm typecheck           # tsc --noEmit
 pnpm test                # vitest
 ```
 
 ### Quality gates before any task is "done"
 
-`pnpm exec tsc --noEmit` (0 errors) AND `pnpm check` (clean). For UI work, also
+`pnpm typecheck` (0 errors), `pnpm check` (clean) AND `pnpm test`. CI also builds. For UI work, also
 verify in the browser (Playwright MCP) at mobile + desktop, in both dark/light.
 
 ## Project structure

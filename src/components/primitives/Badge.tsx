@@ -18,7 +18,7 @@ export function Badge({
 	return (
 		<span
 			className={cn(
-				"inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium",
+				"inline-flex w-fit items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-medium",
 				VARIANT_CLASSES[variant],
 				className,
 			)}

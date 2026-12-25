@@ -12,7 +12,7 @@
 | Animation | `motion` (Framer Motion) — light use | Micro-interactions; respect `prefers-reduced-motion` |
 | Linting/format | **Biome** | Fast, single tool (confirmed) |
 | Package manager | pnpm | Fast, disk-efficient |
-| Runtime (prod) | Node.js (LTS) on VPS | Self-hosted server output |
+| Runtime (prod) | Netlify Functions | Built by `@netlify/vite-plugin-tanstack-start` |
 
 > **Version note for the implementing agent:** TanStack Start's exact APIs and
 > server/deploy adapter have evolved. When scaffolding, follow the *current*
@@ -75,6 +75,7 @@ dev-portfolio/
 │   │   ├── skills.ts
 │   │   ├── projects.ts
 │   │   ├── socials.ts
+│   │   ├── stats.ts            # headline numbers, derived from profile + projects
 │   │   └── index.ts
 │   ├── theme/                  # THEME LAYER
 │   │   ├── ThemeProvider.tsx
@@ -84,7 +85,7 @@ dev-portfolio/
 │   │   └── ThemeSwitcher.tsx
 │   ├── components/
 │   │   ├── primitives/         # Section, Container, Button, Badge, Card…
-│   │   ├── shared/             # ProjectCard, SkillList, ExperienceItem, SocialLinks…
+│   │   ├── shared/             # ProjectCard, GlassCard, AvailabilityBadge, ExperienceItem…
 │   │   ├── terminal/           # theme-specific pieces (CommandPalette, Prompt…)
 │   │   └── bento/              # theme-specific pieces (BentoGrid, BentoCell…)
 │   ├── lib/
@@ -98,7 +99,9 @@ dev-portfolio/
 ├── tsconfig.json               # paths: #/* and @/* → ./src/*
 ├── biome.json
 ├── pnpm-workspace.yaml
-├── vite.config.ts              # plugins: devtools, nitro, tailwindcss, tanstackStart, react
+├── vite.config.ts              # plugins: devtools, tailwindcss, tanstackStart, netlify, react
+├── vitest.config.ts            # unit tests (jsdom), separate from the app build
+├── .github/workflows/ci.yml    # lint, typecheck, test, build
 └── README.md
 ```
 
