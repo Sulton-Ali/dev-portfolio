@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { absoluteUrl } from "#/lib/site";
 
 // Public, indexable routes. Keep in sync when adding pages.
-const ROUTES = ["/", "/about", "/work", "/contact"] as const;
+const ROUTES = ["/", "/experience", "/work", "/about", "/contact"] as const;
 
 export const Route = createFileRoute("/sitemap.xml")({
 	server: {

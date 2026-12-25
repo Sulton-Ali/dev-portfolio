@@ -193,6 +193,15 @@ Deferred in favor of the Spatial theme (M9); revisit after M9 ships.
   (M9a–M9d complete 2026-07-02.) Post-deploy: confirm Lighthouse Home ≥ 90 perf with
   the scene on the live host (as with M6, representative numbers need production).
 
+## M10 — Cosmos theme (default)
+
+- ☑ Theme D as specified in [03 Themes](./03-themes.md), with its own page frame.
+- ☑ New `/experience` page: one world per workplace. `/work`: one galaxy per project.
+- ☑ One CV button that starts with the visitor's language (English or Russian).
+- ☑ Reduced motion, pause button, phone layout with smaller videos, visible credits.
+- ☐ Decide if Bento, Terminal and Spatial stay in the code.
+- ☐ New social preview image (`public/og.png`) in the Cosmos style.
+
 ---
 
 ## Working agreement

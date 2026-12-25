@@ -8,6 +8,12 @@ importers:
 
   .:
     dependencies:
+      '@fontsource-variable/golos-text':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/gloock':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@react-three/fiber':
         specifier: ^9.6.1
         version: 9.8.2(@types/react@19.3.4)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.185.1)
@@ -482,6 +488,12 @@ packages:
 
   '@fastify/busboy@3.2.7':
     resolution: {integrity: sha512-IVR+ecpSAJX1VOn0VsDccT8dIqgekrpzxgDrZxdZoz+DCYh3OyYyaBS52zsz+qu6ruPeMrFo2fjZoMvp8SLYnQ==}
+
+  '@fontsource-variable/golos-text@6.0.0':
+    resolution: {integrity: sha512-yNso1LPAPR9PyX9bzgVTIIrLKGxIXoMTivdr6wP1rBCxVDSUOlNBFpAzrfmkMi8lKpUBc0cUGr+eXedF1m3kIw==}
+
+  '@fontsource/gloock@6.0.0':
+    resolution: {integrity: sha512-zSyCOrd15rwNNJM1blPDBEmHiSJ30TGiUewlA1tY1ODgkLQmZpfHgN3BkFhY2E6HtnhbKHC1XhAi1zvRO6KDpA==}
 
   '@humanwhocodes/momoa@2.0.4':
     resolution: {integrity: sha512-RE815I4arJFtt+FVeU1Tgp9/Xvecacji8w/V6XtXsWWH/wz/eNkNbhb+ny/+PlVZjV0rxQpRSQKNKE3lcktHEA==}
@@ -4646,6 +4658,10 @@ snapshots:
   '@exodus/bytes@1.16.0': {}
 
   '@fastify/busboy@3.2.7': {}
+
+  '@fontsource-variable/golos-text@6.0.0': {}
+
+  '@fontsource/gloock@6.0.0': {}
 
   '@humanwhocodes/momoa@2.0.4': {}
 

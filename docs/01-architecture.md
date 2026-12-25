@@ -56,7 +56,8 @@ See [Design System](./02-design-system.md) for the token contract and
 dev-portfolio/
 ├── docs/                       # these documents
 ├── public/
-│   ├── resume.pdf              # downloadable résumé (you provide)
+│   ├── cv/                     # résumé PDFs, English and Russian
+│   ├── cosmos/                 # Cosmos theme: scene videos, posters, 3D letters
 │   ├── og/                     # static Open Graph images
 │   └── favicon / icons
 ├── src/
@@ -87,6 +88,7 @@ dev-portfolio/
 │   │   ├── primitives/         # Section, Container, Button, Badge, Card…
 │   │   ├── shared/             # ProjectCard, GlassCard, AvailabilityBadge, ExperienceItem…
 │   │   ├── terminal/           # theme-specific pieces (CommandPalette, Prompt…)
+│   │   ├── cosmos/             # default theme: sky, 3D titles, slides
 │   │   └── bento/              # theme-specific pieces (BentoGrid, BentoCell…)
 │   ├── lib/
 │   │   ├── seo.ts              # meta/OG helpers

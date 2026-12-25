@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CosmosProjects } from "#/components/cosmos";
 import { Container, Heading, Section, Text } from "#/components/primitives";
 import { ProjectCard } from "#/components/shared";
 import { ProjectCardTerminal } from "#/components/terminal";
@@ -9,7 +10,7 @@ import { useTheme } from "#/theme/ThemeProvider";
 export const Route = createFileRoute("/work")({
 	head: () =>
 		seo({
-			title: "Work",
+			title: "Projects",
 			description:
 				"Selected projects by Sultonali Jalolov — scalable CRM panels built with React and TypeScript.",
 			path: "/work",
@@ -19,6 +20,7 @@ export const Route = createFileRoute("/work")({
 
 function WorkPage() {
 	const { theme } = useTheme();
+	if (theme === "cosmos") return <CosmosProjects />;
 	const sortedProjects = [...projects].sort(
 		(a, b) => Number(b.featured) - Number(a.featured),
 	);

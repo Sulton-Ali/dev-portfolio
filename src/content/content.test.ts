@@ -9,15 +9,18 @@ describe("site content", () => {
 	it("points only to files that exist in public/", () => {
 		const urls = [
 			profile.resumeUrl,
+			...Object.values(profile.resumes),
 			profile.avatarUrl,
 			...projects.flatMap((p) => p.images?.map((image) => image.src) ?? []),
 		].filter((url) => url !== undefined);
 		for (const url of urls) expect(existsSync(publicFile(url)), url).toBe(true);
 	});
 
-	it("serves a real PDF as the résumé", () => {
-		const file = readFileSync(publicFile(profile.resumeUrl));
-		expect(file.subarray(0, 5).toString()).toBe("%PDF-");
+	it("serves a real PDF for every résumé language", () => {
+		for (const url of Object.values(profile.resumes)) {
+			const file = readFileSync(publicFile(url));
+			expect(file.subarray(0, 5).toString()).toBe("%PDF-");
+		}
 	});
 
 	it("lists experience newest first, with one current job", () => {

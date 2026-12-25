@@ -332,3 +332,55 @@
 	--backdrop-glow-2: var(--l-backdrop-glow-2);
 	--backdrop-glow-3: var(--l-backdrop-glow-3);
 }
+
+/* ────────────────────────────────────────────────────────────────────────
+   Cosmos theme tokens (default theme). Real space photos and video fill the
+   page, so this theme is always dark: it has no light palette on purpose.
+   The extra tokens feed src/components/cosmos/cosmos.css. */
+
+[data-theme="cosmos"] {
+	color-scheme: dark;
+	--font-display: "Gloock", Georgia, serif;
+	--font-body: "Golos Text Variable", system-ui, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, monospace;
+	--r-sm: 0.375rem;
+	--r-md: 0.625rem;
+	--r-lg: 1rem;
+	--r-xl: 1.5rem;
+	--blur-glass: 14px;
+	--duration-fast: 150ms;
+	--duration-normal: 250ms;
+	--duration-slow: 400ms;
+	--ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+	--shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+	--shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.5);
+
+	--bg: #05070f;
+	--surface: rgba(6, 8, 18, 0.55);
+	--surface-raised: #1d2a4d;
+	--border: rgba(244, 239, 230, 0.22);
+	--fg: #f4efe6;
+	--fg-muted: #d5d3d6;
+	--fg-subtle: #a9a8b0;
+	--accent: #ffb45e;
+	--accent-fg: #1a0e04;
+	--accent-muted: rgba(255, 180, 94, 0.16);
+	--accent-text: #ffc98a;
+	--ring: #ffc98a;
+	--success: #6ee7a0;
+	--warning: #ffc35c;
+	--danger: #ff8a7a;
+
+	/* Darkening over the photos, so text stays readable */
+	--shade: rgba(5, 7, 15, 0.74);
+	--shade-soft: rgba(5, 7, 15, 0.5);
+	--shade-strong: rgba(2, 4, 12, 0.95);
+	/* Light that runs along the edge of the 3D letters */
+	--light-glow: #ff9e3d;
+	--light-core: #ffffff;
+	/* Glow of the galaxy core, from the middle outwards */
+	--core-1: rgba(255, 252, 244, 0.95);
+	--core-2: rgba(190, 222, 255, 0.5);
+	--core-3: rgba(110, 170, 240, 0.2);
+}

@@ -19,7 +19,9 @@ export interface Profile {
   timezone: string;            // IANA, e.g. "Asia/Tashkent" (for local-time widget)
   avatarUrl?: string;          // omit until the file is in public/; shows initials
   email: string;               // jssalijalol@gmail.com
-  resumeUrl: string;           // /resume.pdf
+  intro: string;               // short first-person text for the home page
+  resumeUrl: string;           // default (English) résumé
+  resumes: Record<"en" | "ru", string>;
   availability: "available" | "open" | "unavailable";
   yearsCommercial: number;     // 6
   yearsProgramming: number;    // 8
@@ -84,7 +86,7 @@ export const profile: Profile = {
   timezone: "<IANA TZ>",            // TODO e.g. "Asia/Tashkent"
   avatarUrl: "/avatar.jpg",         // TODO add file to public/
   email: "jssalijalol@gmail.com",
-  resumeUrl: "/resume.pdf",         // TODO add file to public/
+  resumeUrl: "/cv/sultonali-jalolov-cv-en.pdf",
   availability: "open",
   yearsCommercial: 6,
   yearsProgramming: 8,
@@ -169,7 +171,7 @@ Rules for extraction:
 - [ ] Display name + short name / handle
 - [ ] City, country + IANA timezone
 - [ ] Avatar image (`public/avatar.jpg`)
-- [ ] Résumé PDF (`public/resume.pdf`)
+- [x] Résumé PDFs (`public/cv/`, English and Russian)
 - [ ] Real social URLs
 - [ ] Experience entries (companies, roles, dates, highlights, stacks)
 - [ ] 3–6 projects (which to feature)

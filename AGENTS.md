@@ -7,8 +7,8 @@ short and current; deep detail lives in [`docs/`](./docs/README.md).
 
 A "business-card" developer-portfolio website for a full-stack software engineer.
 Built primarily with AI coding agents as deliberate practice. One theme-agnostic
-content model rendered through **switchable visual themes** (Bento first, Terminal
-second, Spatial later).
+content model rendered through **switchable visual themes** (Cosmos is the default;
+Bento, Terminal and Spatial are also there).
 
 ## Tech stack
 
@@ -67,7 +67,8 @@ verify in the browser (Playwright MCP) at mobile + desktop, in both dark/light.
   is generated — never edit by hand.
 - `src/content/` — typed, theme-agnostic data (single source of content).
 - `src/theme/` — ThemeProvider, tokens, registry, switcher (cookie-persisted, SSR-safe).
-- `src/components/` — `primitives/`, `shared/` (token-driven), `terminal/`, `bento/`.
+- `src/components/` — `primitives/`, `shared/` (token-driven), `cosmos/` (default
+  theme), `terminal/`, `bento/`, `spatial/`.
 - `src/lib/` — `seo.ts`, `vcard.ts`, `utils.ts`.
 - `docs/` — design & architecture docs (the contract).
 
@@ -100,7 +101,8 @@ Start at [docs/README.md](./docs/README.md). Key docs:
 
 ## Current status
 
-Phase: **all planned milestones done** — M9 (Spatial theme: R3F hero, lazy chunk,
+Phase: **M10 — Cosmos theme is the default** (see the open points in the roadmap).
+Earlier — M9 (Spatial theme: R3F hero, lazy chunk,
 reduced-motion fallback) shipped 2026-07-02; deploy to publish, then confirm live
 Lighthouse. M8 (hardening) is **deferred** — next if revived. Done: M0–M3 (scaffold,
 content, theme infra, primitives/shared), M4 (Bento + all pages), M5 (SEO/OG/sitemap/

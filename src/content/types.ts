@@ -1,8 +1,12 @@
+export type ResumeLanguage = "en" | "ru";
+
 export interface Profile {
 	name: string;
 	shortName?: string;
 	role: string;
 	tagline: string;
+	/** Short first-person introduction for the home page. */
+	intro: string;
 	bio: string[];
 	location: string;
 	timezone: string;
@@ -10,6 +14,8 @@ export interface Profile {
 	avatarUrl?: string;
 	email: string;
 	resumeUrl: string;
+	/** The same résumé in every language it exists in. */
+	resumes: Record<ResumeLanguage, string>;
 	availability: "available" | "open" | "unavailable";
 	yearsCommercial: number;
 	yearsProgramming: number;

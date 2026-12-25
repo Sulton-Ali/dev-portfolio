@@ -1,5 +1,8 @@
 @import "tailwindcss";
+@import "@fontsource/gloock/latin.css";
+@import "@fontsource-variable/golos-text";
 @import "./theme/tokens.css";
+@import "./components/cosmos/cosmos.css";
 
 @theme inline {
 	--color-background: var(--bg);

@@ -8,6 +8,7 @@ export type {
 	Experience,
 	Profile,
 	Project,
+	ResumeLanguage,
 	Skill,
 	SkillGroup,
 	Social,

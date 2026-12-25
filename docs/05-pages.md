@@ -43,6 +43,14 @@ to reach you; surface featured work.
 
 ---
 
+## `/experience` — Experience
+
+One entry per workplace, from `content/experience.ts`. In Cosmos each job is a
+full-screen slide with its own world (buttons, arrow keys or swipe). The other
+themes show a simple list.
+
+---
+
 ## `/about` — About
 
 **Goal:** Story, depth, and credibility.
@@ -96,7 +104,7 @@ problem → approach → outcome, stack, screenshots, and prev/next nav.
 - Heading + short line ("Let's talk — fastest is email.").
 - **Email** — shown + **copy-to-clipboard** button + `mailto:` link.
 - **Social links** — from `socials[]` (GitHub, LinkedIn, Telegram, X…).
-- **Résumé** — download button (`/resume.pdf`).
+- **Résumé** — download button (`profile.resumeUrl`; Cosmos offers `profile.resumes` in English and Russian).
 - **Save contact** — **download vCard (.vcf)** built from the content model.
 - Availability status badge.
 

@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { CosmosAbout } from "#/components/cosmos";
 import {
 	buttonClasses,
 	Container,
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/about")({
 
 function AboutPage() {
 	const { theme } = useTheme();
+	if (theme === "cosmos") return <CosmosAbout />;
 
 	return (
 		<Container className="py-8 sm:py-12">

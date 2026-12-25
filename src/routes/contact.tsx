@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { Check, Copy, Download, Mail } from "lucide-react";
 import { useState } from "react";
+import { CosmosContact } from "#/components/cosmos";
 import {
 	Button,
 	buttonClasses,
@@ -12,6 +13,7 @@ import { AvailabilityBadge, GlassCard, SocialLinks } from "#/components/shared";
 import { profile, socials } from "#/content";
 import { seo } from "#/lib/seo";
 import { buildVCard } from "#/lib/vcard";
+import { useTheme } from "#/theme/ThemeProvider";
 
 export const Route = createFileRoute("/contact")({
 	head: () =>
@@ -25,6 +27,11 @@ export const Route = createFileRoute("/contact")({
 });
 
 function ContactPage() {
+	const { theme } = useTheme();
+	return theme === "cosmos" ? <CosmosContact /> : <ClassicContact />;
+}
+
+function ClassicContact() {
 	const [copied, setCopied] = useState(false);
 
 	async function handleCopyEmail() {

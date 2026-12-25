@@ -31,7 +31,7 @@ CI runs the same checks on every pull request.
 ## Change the content
 
 All text lives in `src/content/`: `profile.ts`, `experience.ts`, `projects.ts`,
-`skills.ts` and `socials.ts`. The résumé is `public/resume.pdf`.
+`skills.ts` and `socials.ts`. The résumé PDFs are in `public/cv/`.
 
 ## Learn more
 

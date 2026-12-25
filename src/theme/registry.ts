@@ -1,4 +1,5 @@
 export const THEMES = [
+	{ id: "cosmos", label: "Cosmos", available: true },
 	{ id: "bento", label: "Bento", available: true },
 	{ id: "terminal", label: "Terminal", available: true },
 	{ id: "spatial", label: "Spatial", available: true },
@@ -6,7 +7,7 @@ export const THEMES = [
 
 export type ThemeId = (typeof THEMES)[number]["id"];
 export type Mode = "system" | "dark" | "light"; // UI-level
-export const DEFAULT_THEME: ThemeId = "bento";
+export const DEFAULT_THEME: ThemeId = "cosmos";
 export const THEME_COOKIE = "theme";
 export const MODE_COOKIE = "mode";
 
