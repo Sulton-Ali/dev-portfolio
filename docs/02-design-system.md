@@ -1,84 +1,18 @@
 # 02 — Design System
 
-The design system is the **contract between components and themes**. Components
-only ever reference *semantic tokens*. Each theme supplies the values. This is
-what lets one content model look completely different per theme.
+Components only use *semantic tokens*, never raw colours. The values are CSS
+variables on `:root` in `src/theme/tokens.css`. The site is always dark, because
+real space photos fill every page.
 
-## Theming mechanism (implemented design)
+## Tokens and Tailwind
 
-Two independent axes as attributes on `<html>`:
-- `data-theme` — `bento` (active) · `terminal` (M7) · `spatial` (future). **Always set.**
-- `data-mode` — `dark` · `light`. **Set only when the user explicitly chose a mode.**
-  When absent, the mode follows the OS via `prefers-color-scheme` (see below).
-
-### Runtime CSS variables + Tailwind v4 `@theme inline`
-
-Each `[data-theme]` (+ optional `[data-mode]`) selector assigns **runtime semantic
-vars** (`--bg`, `--fg`, `--surface`, `--accent`, …). Tailwind utilities are bound
-to those vars with `@theme inline`, so classes resolve to whatever value is in
-scope at runtime:
-
-```css
-/* src/styles.css */
-@import "tailwindcss";
-@import "./theme/tokens.css";
-
-@theme inline {
-  --color-background: var(--bg);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-border: var(--border);
-  --color-foreground: var(--fg);
-  --color-muted: var(--fg-muted);
-  --color-subtle: var(--fg-subtle);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-fg);
-  --color-accent-muted: var(--accent-muted);
-  --color-ring: var(--ring);
-  /* fonts, radii, etc. likewise mapped */
-}
-```
-
-This yields utilities like `bg-background`, `bg-surface`, `text-foreground`,
-`text-muted`, `border-border`, `text-accent`/`bg-accent`, `ring-ring`. **Components
-use these utilities only — never raw colors.**
-
-### No-flash SSR strategy (dark-base + media-query for unset)
-
-`dark` is the base; `light` applies when the OS prefers light **and** the user has
-not chosen a mode, or when the user explicitly chose light:
-
-```css
-[data-theme="bento"] { /* shared tokens + DARK values (base) */ }
-
-@media (prefers-color-scheme: light) {
-  [data-theme="bento"]:not([data-mode]) { /* LIGHT values */ }
-}
-[data-theme="bento"][data-mode="light"] { /* LIGHT values */ }
-/* explicit data-mode="dark" needs no rule — base is dark, and the media
-   rule is excluded by :not([data-mode]) */
-```
-
-Why this is flash-proof with **zero blocking script**:
-- The server reads the **theme** + (explicit) **mode** cookies and renders the
-  attributes into the SSR HTML, so an explicit choice is correct on first paint.
-- The only thing the server can't know — the OS preference for a first-time
-  visitor with no mode cookie — is resolved entirely in CSS via the media query.
-  No inline script, no hydration mismatch.
-
-### Server cookie read (TanStack Start)
-
-`@tanstack/react-start/server` exposes `getCookie(name)` (ambient request
-context). Read it inside a `createServerFn` called from the **root route loader**;
-the shell sets `data-theme={theme}` and `data-mode={mode ?? undefined}` on `<html>`
-from that data. Client-side, the switcher writes the cookie via `document.cookie`
-and updates `document.documentElement` attributes immediately (no reload, no flash).
-`mode` cookie absent ⇒ "system".
+`src/styles.css` binds the variables to Tailwind with `@theme inline`, so classes
+such as `bg-background`, `text-foreground`, `text-muted` and `bg-accent` use them.
+`src/components/cosmos/cosmos.css` uses the variables directly.
 
 ## Semantic token contract
 
-Every theme MUST define values for all of these. Components reference only these
-names (never raw hex). Adding a new theme = filling this table.
+Components reference only these names (never raw hex).
 
 ### Color tokens
 
@@ -115,10 +49,10 @@ names (never raw hex). Adding a new theme = filling this table.
 | `--space-1 … --space-24` | Spacing scale (4px base) |
 | `--radius-sm/md/lg/xl/full` | Corner radii |
 | `--shadow-sm/md/lg` | Elevation |
-| `--blur-glass` | Backdrop blur amount (Bento) |
+| `--blur-glass` | Backdrop blur amount |
 | `--duration-fast/normal/slow` | Transition durations |
 | `--ease-standard` | Easing curve |
-| `--border-width` | Default border thickness (Terminal uses crisper borders) |
+| `--border-width` | Default border thickness |
 
 ## Type scale (base values)
 
@@ -146,18 +80,8 @@ Fluid where helpful using `clamp()`.
 - Consistent section vertical rhythm (`--space-16`/`--space-24` between sections).
 - Mobile-first. Breakpoints (Tailwind defaults): `sm 640 · md 768 · lg 1024 · xl 1280 · 2xl 1536`.
 
-## Modes
-
-Each theme supports **dark** and **light**. Default mode follows
-`prefers-color-scheme` until the user explicitly chooses, after which the choice
-persists (cookie). Theme and mode are independent axes.
-
 ## Focus & motion
 
 - `:focus-visible` uses `--color-ring`; always visible, never removed.
-- All transitions gated behind `@media (prefers-reduced-motion: no-preference)`.
-
-## Token values
-
-Concrete per-theme palettes live in [Themes](./03-themes.md). This document defines
-*which* tokens exist; that document defines *what values* each theme assigns.
+- Motion follows the visitor's choice or their reduced-motion setting; see
+  [Visual design](./03-themes.md).

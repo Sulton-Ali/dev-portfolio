@@ -4,5 +4,6 @@ export {
 	CosmosContact,
 	CosmosExperience,
 	CosmosHome,
+	CosmosNotFound,
 	CosmosProjects,
 } from "#/components/cosmos/pages";

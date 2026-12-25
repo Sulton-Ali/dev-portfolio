@@ -9,7 +9,7 @@ export const experience: Experience[] = [
 		start: "2026-10",
 		end: "present",
 		summary:
-			"Work across the server and client sides of the company's applications.",
+			"IQUAR makes a fleet management platform. Companies use it to manage cars, drivers and shifts in one place, with real-time monitoring and cost control.",
 		highlights: [
 			"Build and maintain the server side.",
 			"Develop and support the web client.",

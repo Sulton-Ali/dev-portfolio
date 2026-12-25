@@ -3,8 +3,9 @@ import { CosmosTitle } from "#/components/cosmos/CosmosTitle";
 import { SlideDeck } from "#/components/cosmos/SlideDeck";
 import { EXPERIENCE_SCENES, PROJECT_SCENES } from "#/components/cosmos/scenes";
 import { ExternalLink, Link } from "#/components/primitives";
-import { experience, profile, projects, socials } from "#/content";
+import { experience, profile, projects, skills, socials } from "#/content";
 import { formatDateRange } from "#/lib/utils";
+import { buildVCard } from "#/lib/vcard";
 
 const at = <T,>(list: readonly [T, ...T[]], index: number): T =>
 	list[index % list.length] ?? list[0];
@@ -133,8 +134,35 @@ export function CosmosAbout() {
 				))}
 				<p>I live in {profile.location}.</p>
 			</div>
+			<section aria-labelledby="skills" className="cosmos-in max-w-[34em]">
+				<h2 id="skills" className="font-display text-2xl">
+					Skills
+				</h2>
+				<dl className="mt-3 flex flex-col gap-2 text-[16px]">
+					{skills.map((group) => (
+						<div key={group.category}>
+							<dt className="font-semibold text-accent-text">
+								{group.category}
+							</dt>
+							<dd>{group.items.map((skill) => skill.name).join(", ")}</dd>
+						</div>
+					))}
+				</dl>
+			</section>
 		</>
 	);
+}
+
+function downloadVCard() {
+	const file = new Blob([buildVCard(profile, socials)], {
+		type: "text/vcard;charset=utf-8",
+	});
+	const url = URL.createObjectURL(file);
+	const link = document.createElement("a");
+	link.href = url;
+	link.download = "sultonali-jalolov.vcf";
+	link.click();
+	URL.revokeObjectURL(url);
 }
 
 export function CosmosContact() {
@@ -164,6 +192,32 @@ export function CosmosContact() {
 							{social.platform}
 						</ExternalLink>
 					))}
+				<button
+					type="button"
+					onClick={downloadVCard}
+					className="cosmos-focus cosmos-link cursor-pointer font-medium leading-11"
+				>
+					Save contact
+				</button>
+			</p>
+		</>
+	);
+}
+
+export function CosmosNotFound() {
+	return (
+		<>
+			<CosmosTitle lines={["Page not found"]} />
+			<p className="cosmos-in">
+				The address may be wrong, or the page has moved.
+			</p>
+			<p className="cosmos-in">
+				<Link
+					to="/"
+					className="cosmos-focus cosmos-button hover:text-accent-foreground"
+				>
+					Back to home
+				</Link>
 			</p>
 		</>
 	);

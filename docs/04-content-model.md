@@ -1,7 +1,7 @@
 # 04 — Content Model
 
-All content is **typed, theme-agnostic TypeScript** in `src/content`. It is the
-single source of truth rendered by every theme. No CMS, no fetching, no database.
+All content is **typed, design-independent TypeScript** in `src/content`. It is the
+single source of truth for all text on the site. No CMS, no fetching, no database.
 
 > Values below are **placeholders**. Replace with your real details. Items marked
 > `// TODO` need your input.
@@ -11,20 +11,12 @@ single source of truth rendered by every theme. No CMS, no fetching, no database
 ```ts
 export interface Profile {
   name: string;
-  shortName?: string;
   role: string;                 // "Full-Stack Software Engineer"
-  tagline: string;              // one-line pitch
   bio: string[];                // paragraphs for About
   location: string;            // "City, Country"
-  timezone: string;            // IANA, e.g. "Asia/Tashkent" (for local-time widget)
-  avatarUrl?: string;          // omit until the file is in public/; shows initials
   email: string;               // jssalijalol@gmail.com
   intro: string;               // short first-person text for the home page
-  resumeUrl: string;           // default (English) résumé
   resumes: Record<"en" | "ru", string>;
-  availability: "available" | "open" | "unavailable";
-  yearsCommercial: number;     // 6
-  yearsProgramming: number;    // 8
 }
 
 export interface SkillGroup {
@@ -77,19 +69,12 @@ export interface Social {
 export const profile: Profile = {
   name: "<Your Name>",              // TODO
   role: "Full-Stack Software Engineer",
-  tagline: "I build reliable web products end to end — React/Angular/Vue on the front, NestJS/Go/Java on the back.",
   bio: [
     "Full-stack engineer with 6+ years of commercial experience and 8+ years programming.", // refine
     "I care about clean architecture, performance, and shipping things that hold up in production.",
   ],
   location: "<City, Country>",       // TODO
-  timezone: "<IANA TZ>",            // TODO e.g. "Asia/Tashkent"
-  avatarUrl: "/avatar.jpg",         // TODO add file to public/
   email: "jssalijalol@gmail.com",
-  resumeUrl: "/cv/sultonali-jalolov-cv-en.pdf",
-  availability: "open",
-  yearsCommercial: 6,
-  yearsProgramming: 8,
 };
 ```
 

@@ -17,12 +17,10 @@ development productive and reviewable.
 - Files: `PascalCase.tsx` for components, `kebab-case.ts` for utilities/data.
 - Content data files: lowercase (`profile.ts`, `projects.ts`).
 - Tokens: `--color-*`, `--font-*`, `--space-*`, etc.
-- Theme ids: lowercase (`bento`, `terminal`, `spatial`).
 
 ## Folder boundaries (enforced by discipline / review)
-- `content/` imports nothing from `theme/` or `components/`.
-- `components/primitives` and `components/shared` are theme-agnostic (tokens only).
-- `components/<theme>/` may be theme-specific.
+- `content/` imports nothing from `components/`.
+- `components/primitives` holds small general pieces; `components/cosmos` holds the design.
 - `lib/` is pure utilities, framework-light.
 
 ## Git
@@ -36,12 +34,12 @@ development productive and reviewable.
 - Linter/formatter clean.
 - Builds (`pnpm build`) and runs (`pnpm start`).
 - Verified in the browser at mobile + desktop widths.
-- New/changed UI checked in **both** the active theme's dark and light modes.
+- New/changed UI checked at desktop and phone size, and with reduced motion.
 
 ## Accessibility checklist (per page)
 - Semantic landmarks; one `<h1>`; logical heading order.
 - Keyboard operable; visible focus; command palette fully keyboard-driven.
-- Color contrast AA in every theme/mode.
+- Color contrast AA for all text.
 - `alt` text on meaningful images; decorative ones marked.
 - Motion gated behind `prefers-reduced-motion`.
 

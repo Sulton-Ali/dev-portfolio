@@ -3,8 +3,7 @@
 ## Purpose
 
 A personal "business card" website for a **Full-Stack Software Engineer**:
-- 6+ years commercial software development
-- 8+ years programming overall
+- Almost six years of commercial software development
 - Frontend: React, Angular, Vue
 - Backend: NestJS, Go, Java
 
@@ -31,11 +30,10 @@ work great on mobile, and load fast.
 |----------|--------|-------|
 | Framework | **TanStack Start** (SSR) | Full-stack React, file-based routing, server fns |
 | Language | **TypeScript** | Strict mode |
-| Styling | **Tailwind CSS v4** | CSS-first config, CSS variables for theming |
-| Themes | **One site, switchable themes** | Terminal + Bento now; Spatial later |
-| First theme | **Bento** | Fastest visual payoff; sets up content + components |
-| Scope | **Multi-page, no blog** | Home, About, Work, Contact |
-| Contact | **Links only** | mailto, socials, résumé PDF, vCard, copy-email. No backend form |
+| Styling | **Tailwind CSS v4** | CSS-first config, CSS variables for design values |
+| Design | **Cosmos** | One dark design with real space photos; see [Visual design](./03-themes.md) |
+| Scope | **Multi-page, no blog** | Home, Experience, Projects, About, Contact |
+| Contact | **Links only** | mailto, socials, résumé PDFs, vCard. No backend form |
 | Project detail pages | **Deferred** | `/work/:slug` postponed; Work cards link to repo/live |
 | Hosting | **Netlify** | Serverless functions; deploys from `main` |
 | Package manager | **pnpm** | (assumption — change if you prefer npm/yarn/bun) |
@@ -48,14 +46,12 @@ work great on mobile, and load fast.
 - No server-side contact form or email sending (links only).
 - No database.
 - No authentication.
-- No i18n (single language). Can be revisited later.
-- Spatial/3D theme is **out of scope for v1**, designed-for but not built.
+- One site language (English). The résumé exists in English and Russian.
 
 ## Success criteria
 
 - Lighthouse: Performance ≥ 95, Accessibility ≥ 95, SEO 100 (mobile).
-- First load is fast; theme renders correctly on the server (no flash of wrong theme).
-- Switching Terminal ⇄ Bento changes the entire look with zero content duplication.
+- First load is fast.
 - Fully responsive (320px → ultrawide).
 - Every change passes CI, and merging to `main` deploys to Netlify.
 
@@ -71,4 +67,3 @@ ambiguous for you to confirm. You can also supply details directly.
 
 - Your display name, handle, and exact social links (placeholders for now — see
   [Content Model](./04-content-model.md)). To be extracted from the résumé.
-- Brand accent color per theme (proposed defaults in [Themes](./03-themes.md)).

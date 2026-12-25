@@ -42,17 +42,11 @@ describe("buildVCard", () => {
 	const profile: Profile = {
 		name: "Ada King Lovelace",
 		role: "Engineer, Lead; R&D",
-		tagline: "",
 		intro: "",
 		bio: [],
 		location: "",
-		timezone: "UTC",
 		email: "ada@example.com",
-		resumeUrl: "/resume.pdf",
 		resumes: { en: "/resume.pdf", ru: "/resume.pdf" },
-		availability: "open",
-		yearsCommercial: 1,
-		yearsProgramming: 1,
 	};
 
 	it("splits the name, escapes reserved characters and skips mailto links", () => {

@@ -199,8 +199,8 @@ Deferred in favor of the Spatial theme (M9); revisit after M9 ships.
 - ☑ New `/experience` page: one world per workplace. `/work`: one galaxy per project.
 - ☑ One CV button that starts with the visitor's language (English or Russian).
 - ☑ Reduced motion, pause button, phone layout with smaller videos, visible credits.
-- ☐ Decide if Bento, Terminal and Spatial stay in the code.
-- ☐ New social preview image (`public/og.png`) in the Cosmos style.
+- ☑ Bento, Terminal and Spatial removed (owner's decision, 2026-12-25).
+- ☑ New social preview image (`public/og.png`) in the Cosmos style.
 
 ---
 

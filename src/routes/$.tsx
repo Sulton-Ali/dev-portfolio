@@ -1,10 +1,10 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
-import { NotFound } from "#/components/shared/NotFound";
+import { CosmosNotFound } from "#/components/cosmos";
 import { SITE } from "#/lib/site";
 
 // Catch-all route: any URL that matches no other route throws `notFound()`
 // from the loader, which lets TanStack Start's SSR set a real HTTP 404 status
-// and render the on-theme NotFound page (via `notFoundComponent` below)
+// and render the on-theme CosmosNotFound page (via `notFoundComponent` below)
 // through the app shell. The `noindex` meta keeps this SEO-safe too.
 export const Route = createFileRoute("/$")({
 	loader: () => {
@@ -16,5 +16,5 @@ export const Route = createFileRoute("/$")({
 			{ name: "robots", content: "noindex" },
 		],
 	}),
-	notFoundComponent: NotFound,
+	notFoundComponent: CosmosNotFound,
 });
