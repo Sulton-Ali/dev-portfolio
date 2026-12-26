@@ -1,4 +1,5 @@
-// iQuaRix is described from its public website. ADPMS and AGC are internal
+// iQuaRix: only facts approved for the public site. Never add internal modules,
+// repository links, client names or numbers. ADPMS and AGC are internal
 // products, so they have no links. The résumé gives no years or exact results.
 // TODO (Sultonali): add year, measurable result and shareable links.
 import type { Project } from "#/content/types";
@@ -8,9 +9,28 @@ export const projects: Project[] = [
 		slug: "iquarix",
 		title: "iQuaRix",
 		summary:
-			"A fleet management platform for car businesses in Uzbekistan. Managers see every car and driver on a live map, plan shifts, control costs and get automatic alerts. I work on both the server and the web client.",
-		role: "Full-Stack Developer, IQUAR Technologies Lab",
-		stack: [],
+			"A fleet management platform for companies in Uzbekistan. It helps them see their vehicles, organise drivers and keep daily work in one place. I work on its backend and web dashboard.",
+		role: "Full-Stack Developer, since autumn 2026",
+		highlights: [
+			"Live map with GPS tracking, routes and control zones",
+			"Driver shifts and vehicle checks",
+			"Fuel and vehicle documents",
+			"Mobile apps and a web dashboard",
+		],
+		// TODO (Sultonali): add the dashboard's stack.
+		stack: [
+			"TypeScript",
+			"Node.js",
+			"Fastify",
+			"Kysely",
+			"PostgreSQL",
+			"ClickHouse",
+			"Redis",
+			"BullMQ",
+			"Valhalla",
+			"Docker",
+		],
+		stackLabel: "Backend",
 		links: [{ label: "iquarix.uz", url: "https://iquarix.uz/", kind: "live" }],
 	},
 	{

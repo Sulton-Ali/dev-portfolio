@@ -42,7 +42,11 @@ export interface Project {
 	description?: string[];
 	role?: string;
 	year?: number;
+	/** What the product does in general, one line each. */
+	highlights?: string[];
 	stack: string[];
+	/** Part of the product that `stack` describes, for example "Backend". */
+	stackLabel?: string;
 	links: { label: string; url: string; kind: "repo" | "live" | "other" }[];
 	images?: { src: string; alt: string }[];
 	featured?: boolean;
