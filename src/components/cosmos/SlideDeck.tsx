@@ -8,6 +8,7 @@ import {
 } from "react";
 import { useScene } from "#/components/cosmos/CosmosShell";
 import type { SceneName } from "#/components/cosmos/scenes";
+import { cn } from "#/lib/utils";
 
 export interface Slide {
 	id: string;
@@ -15,7 +16,12 @@ export interface Slide {
 	content: ReactNode;
 }
 
-type SlideDeckProps = { label: string; slides: readonly Slide[] };
+type SlideDeckProps = {
+	label: string;
+	slides: readonly Slide[];
+	/** Keeps the title and buttons still when one slide has a lot of text. */
+	tall?: boolean;
+};
 
 /** How far a finger must move sideways to change the slide. */
 const SWIPE_PX = 60;
@@ -25,7 +31,7 @@ const buttonClass =
 
 // Full-screen slides: each one brings its own background scene. Every slide is
 // in the server HTML, so search engines can read all of them.
-export function SlideDeck({ label, slides }: SlideDeckProps) {
+export function SlideDeck({ label, slides, tall }: SlideDeckProps) {
 	const [index, setIndex] = useState(0);
 	const touchStart = useRef<{ x: number; y: number } | null>(null);
 	const count = slides.length;
@@ -65,7 +71,12 @@ export function SlideDeck({ label, slides }: SlideDeckProps) {
 				}
 			}}
 		>
-			<div className="max-w-[500px] md:min-h-[390px]">
+			<div
+				className={cn(
+					"max-w-[500px]",
+					tall ? "md:min-h-[480px]" : "md:min-h-[390px]",
+				)}
+			>
 				{slides.map((slide, i) => (
 					<article
 						key={slide.id}

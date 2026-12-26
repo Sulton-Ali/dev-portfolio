@@ -15,7 +15,7 @@ wave.
 |------|--------|-----------|
 | `/` | Black hole | Light-bending simulation |
 | `/experience` | One world per job: ocean planet, ice planet, ringed planet, comet, lava planet | Blender models; the comet's tails are simulated |
-| `/work` | One galaxy per project: NGC 1566, NGC 1512 | Real photos cut into layers, turned by CSS 3D |
+| `/work` | One galaxy per project: NGC 628, NGC 1566, NGC 1512 | Real photos cut into layers, turned by CSS 3D |
 | `/about` | Burning star | Blender surface, simulated outer glow |
 | `/contact` | Quasar | Simulation |
 

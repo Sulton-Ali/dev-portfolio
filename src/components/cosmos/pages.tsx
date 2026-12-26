@@ -4,7 +4,7 @@ import { SlideDeck } from "#/components/cosmos/SlideDeck";
 import { EXPERIENCE_SCENES, PROJECT_SCENES } from "#/components/cosmos/scenes";
 import { ExternalLink, Link } from "#/components/primitives";
 import { experience, profile, projects, skills, socials } from "#/content";
-import { formatDateRange } from "#/lib/utils";
+import { cn, formatDateRange } from "#/lib/utils";
 import { buildVCard } from "#/lib/vcard";
 
 const at = <T,>(list: readonly [T, ...T[]], index: number): T =>
@@ -12,7 +12,7 @@ const at = <T,>(list: readonly [T, ...T[]], index: number): T =>
 
 function SlideText(props: {
 	title: ReactNode;
-	meta: string;
+	meta?: string;
 	text: string;
 	points?: string[];
 }) {
@@ -21,10 +21,20 @@ function SlideText(props: {
 			<h2 className="font-display text-[clamp(28px,2.7vw,42px)] leading-tight">
 				{props.title}
 			</h2>
-			<p className="font-semibold text-accent-text">{props.meta}</p>
+			{props.meta && (
+				<p className="font-semibold text-accent-text">{props.meta}</p>
+			)}
 			<p>{props.text}</p>
 			{props.points && props.points.length > 0 && (
-				<ul className="list-disc space-y-1.5 pl-5">
+				<ul
+					className={cn(
+						"list-disc pl-5",
+						// A long list gets smaller text, so the slide still fits a laptop.
+						props.points.length > 4
+							? "space-y-1 text-base leading-snug"
+							: "space-y-1.5",
+					)}
+				>
 					{props.points.map((point) => (
 						<li key={point}>{point}</li>
 					))}
@@ -93,6 +103,7 @@ export function CosmosProjects() {
 			<CosmosTitle lines={["Projects"]} />
 			<SlideDeck
 				label="Projects"
+				tall
 				slides={projects.map((project, i) => ({
 					id: project.slug,
 					scene: at(PROJECT_SCENES, i),
@@ -100,9 +111,17 @@ export function CosmosProjects() {
 						<>
 							<SlideText
 								title={project.title}
-								meta={project.stack.join(", ")}
+								meta={
+									project.highlights ? project.role : project.stack.join(", ")
+								}
 								text={project.summary}
+								points={project.highlights}
 							/>
+							{project.highlights && (
+								<p className="text-[15px] text-muted leading-normal">
+									{project.stackLabel}: {project.stack.join(", ")}
+								</p>
+							)}
 							{project.links.length > 0 && (
 								<p className="flex gap-6">
 									{project.links.map((link) => (
