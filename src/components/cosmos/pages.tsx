@@ -12,7 +12,7 @@ const at = <T,>(list: readonly [T, ...T[]], index: number): T =>
 
 function SlideText(props: {
 	title: ReactNode;
-	meta: string;
+	meta?: string;
 	text: string;
 	points?: string[];
 }) {
@@ -21,7 +21,9 @@ function SlideText(props: {
 			<h2 className="font-display text-[clamp(28px,2.7vw,42px)] leading-tight">
 				{props.title}
 			</h2>
-			<p className="font-semibold text-accent-text">{props.meta}</p>
+			{props.meta && (
+				<p className="font-semibold text-accent-text">{props.meta}</p>
+			)}
 			<p>{props.text}</p>
 			{props.points && props.points.length > 0 && (
 				<ul className="list-disc space-y-1.5 pl-5">
@@ -100,7 +102,7 @@ export function CosmosProjects() {
 						<>
 							<SlideText
 								title={project.title}
-								meta={project.stack.join(", ")}
+								meta={project.stack.join(", ") || project.role}
 								text={project.summary}
 							/>
 							{project.links.length > 0 && (

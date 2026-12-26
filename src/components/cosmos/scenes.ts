@@ -79,6 +79,18 @@ const SCENES = {
 			"ESA/Webb, NASA, CSA, K. Misselt (University of Arizona) and A. Abergel (IAS/University Paris-Saclay, CNRS)",
 		),
 	},
+	"round-galaxy": {
+		id: "galaxy-sky",
+		photo: NGC_346,
+		galaxy: {
+			layers: galaxy("ngc628"),
+			photo: webb(
+				"weic2403c",
+				"NGC 628",
+				"NASA, ESA, CSA, STScI, J. Lee (STScI), T. Williams (Oxford), PHANGS Team",
+			),
+		},
+	},
 	"spiral-galaxy": {
 		id: "galaxy-sky",
 		photo: NGC_346,
@@ -152,6 +164,7 @@ export const EXPERIENCE_SCENES = [
 
 /** One galaxy per project, in the order of content/projects.ts. */
 export const PROJECT_SCENES = [
+	"round-galaxy",
 	"spiral-galaxy",
 	"ring-galaxy",
 ] as const satisfies readonly SceneName[];
